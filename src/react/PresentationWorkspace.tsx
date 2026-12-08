@@ -2519,7 +2519,6 @@ export const PresentationWorkspace = forwardRef<
                     slide={slide}
                     resolveAsset={props.resources?.resolveUrl}
                     step={step}
-                    colorMode={props.colorMode}
                   />
                 </div>
               </div>

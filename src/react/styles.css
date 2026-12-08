@@ -1963,3 +1963,6 @@
   --muted: #a3aab7;
   background: #121314;
 }
+.eppt-workspace[data-color-mode="dark"] .eppt-present .eppt-preview {
+  color: #202124;
+}
