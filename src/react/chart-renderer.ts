@@ -1,13 +1,15 @@
+import { viewColor, type ColorMode } from "./appearance";
 import type { ChartElement } from "../model/types";
 import { emuToPx } from "../model/types";
 import { chartSeries, CHART_COLORS } from "../model/chart";
 
 // Cache only presentation data, never host asset URLs or user identity.
 const cache = new Map<string, Promise<string>>();
-export function chartSvg(element: ChartElement): Promise<string> {
+export function chartSvg(element: ChartElement, colorMode: ColorMode = "light"): Promise<string> {
   const width = Math.max(80, emuToPx(element.transform.width));
   const height = Math.max(60, emuToPx(element.transform.height));
   const key = JSON.stringify([
+    colorMode,
     width,
     height,
     element.chartType,
@@ -161,6 +163,16 @@ export function chartSvg(element: ChartElement): Promise<string> {
       await chart.render();
       const svg = container.querySelector("svg");
       if (!svg) throw new Error("AntV 图表未能生成");
+      if (colorMode === "dark") {
+        for (const text of svg.querySelectorAll("text")) {
+          const color = text.getAttribute("fill") ?? "#202124";
+          text.setAttribute("fill", viewColor(color, colorMode, "text") ?? color);
+        }
+        for (const line of svg.querySelectorAll("[stroke]")) {
+          const color = line.getAttribute("stroke")!;
+          line.setAttribute("stroke", viewColor(color, colorMode, "text") ?? color);
+        }
+      }
       return (
         "data:image/svg+xml," +
         encodeURIComponent(new XMLSerializer().serializeToString(svg))

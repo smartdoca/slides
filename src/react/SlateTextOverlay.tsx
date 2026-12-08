@@ -1,3 +1,4 @@
+import { type ColorMode } from "./appearance";
 import { useEffect, useMemo } from "react";
 import { useT } from "../i18n";
 import { createEditor, Editor, Transforms, type Descendant } from "slate";
@@ -25,6 +26,7 @@ export function SlateTextOverlay({
   verticalAlign = "top",
   padding = 0,
   paddingInsets,
+  colorMode = "light",
 }: {
   sharedText: Y.XmlText;
   onDone(): void;
@@ -34,6 +36,7 @@ export function SlateTextOverlay({
   verticalAlign?: "top" | "middle" | "bottom";
   padding?: number;
   paddingInsets?: TextElement["paddingInsets"];
+  colorMode?: ColorMode;
 }) {
   const t = useT();
   const editor = useMemo(
@@ -93,7 +96,7 @@ export function SlateTextOverlay({
             overflowWrap: "break-word",
           }}
           renderLeaf={({ attributes, children, leaf }: RenderLeafProps) => (
-            <span {...attributes} style={leafStyle(leaf as TextLeaf)}>
+            <span {...attributes} style={leafStyle(leaf as TextLeaf, colorMode)}>
               {children}
             </span>
           )}

@@ -10,8 +10,8 @@
     "Segoe UI",
     "Microsoft YaHei",
     sans-serif;
-  color: #27344e;
-  background: #f1f3f7;
+  color: light-dark(#27344e, var(--eppt-dark-blue, #9db3ff));
+  background: light-dark(#f1f3f7, var(--eppt-dark-raised, #22252a));
   height: 100%;
   min-height: 0;
   min-width: 0;
@@ -34,7 +34,7 @@
   padding: 24px;
 }
 .eppt-crop-dialog {
-  background: white;
+  background: light-dark(white, var(--eppt-dark-surface, #1b1d20));
   padding: 24px;
   width: 560px;
   max-width: 100%;
@@ -57,7 +57,7 @@
   overflow: hidden;
   margin: 20px auto;
   touch-action: none;
-  background: #e6e9ef;
+  background: light-dark(#e6e9ef, var(--eppt-dark-raised, #22252a));
 }
 .eppt-crop-surface img {
   width: 100%;
@@ -67,8 +67,8 @@
 }
 .eppt-crop-selection {
   position: absolute;
-  border: 2px solid white;
-  outline: 1px solid #365dea;
+  border: 2px solid light-dark(white, var(--eppt-dark-subtle, #30343b));
+  outline: 1px solid light-dark(#365dea, var(--eppt-dark-blue-line, #556f9c));
   box-shadow: 0 0 0 999px #14213c88;
   cursor: move;
 }
@@ -77,7 +77,7 @@
   width: 14px;
   height: 14px;
   background: #365dea;
-  border: 2px solid white;
+  border: 2px solid light-dark(white, var(--eppt-dark-subtle, #30343b));
 }
 .eppt-crop-handle.nw {
   left: -7px;
@@ -127,7 +127,7 @@
   white-space: nowrap;
 }
 .eppt-workspace button:hover:not(:disabled) {
-  background: #edf1fe;
+  background: light-dark(#edf1fe, var(--eppt-dark-blue-bg, #263653));
   color: var(--accent);
 }
 .eppt-workspace button:focus-visible {
@@ -141,9 +141,9 @@
 .eppt-workspace
   input:not([type="color"]):not([type="range"]):not([type="checkbox"]),
 .eppt-workspace select {
-  border: 1px solid #dde2ec;
+  border: 1px solid light-dark(#dde2ec, var(--eppt-dark-subtle, #30343b));
   border-radius: 5px;
-  background: #fff;
+  background: light-dark(#fff, var(--eppt-dark-surface, #1b1d20));
   padding: 6px;
   color: inherit;
   min-width: 0;
@@ -159,7 +159,7 @@
   display: flex;
   align-items: center;
   gap: 24px;
-  background: white;
+  background: light-dark(white, var(--eppt-dark-surface, #1b1d20));
   border-bottom: 1px solid var(--border);
   flex-shrink: 0;
 }
@@ -172,7 +172,7 @@
 .eppt-logo span {
   font-size: 23px;
   font-weight: 600;
-  color: #223356;
+  color: light-dark(#223356, var(--eppt-dark-blue, #9db3ff));
 }
 .eppt-title {
   display: flex;
@@ -216,14 +216,14 @@
   color: white;
   display: grid;
   place-items: center;
-  border: 2px solid white;
+  border: 2px solid light-dark(white, var(--eppt-dark-subtle, #30343b));
   margin-left: -5px;
 }
 .eppt-tabs {
   height: 40px;
   display: flex;
   align-items: stretch;
-  background: #fff;
+  background: light-dark(#fff, var(--eppt-dark-surface, #1b1d20));
   border-bottom: 1px solid var(--border);
   padding: 0 24px;
   gap: 12px;
@@ -250,7 +250,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  background: #fff;
+  background: light-dark(#fff, var(--eppt-dark-surface, #1b1d20));
   border-bottom: 1px solid var(--border);
   overflow: visible;
   position: relative;
@@ -274,10 +274,10 @@
   height: 27px;
   padding: 2px;
   border: 1px solid var(--border);
-  background: white;
+  background: light-dark(white, var(--eppt-dark-surface, #1b1d20));
 }
 .eppt-toolbar .active {
-  background: #e9eeff;
+  background: light-dark(#e9eeff, var(--eppt-dark-blue-bg, #263653));
   color: var(--accent);
 }
 .eppt-toolbar label {
@@ -297,7 +297,7 @@
 }
 .eppt-slides {
   width: 208px;
-  background: #fff;
+  background: light-dark(#fff, var(--eppt-dark-surface, #1b1d20));
   border-right: 1px solid var(--border);
   overflow-y: auto;
   flex-shrink: 0;
@@ -306,7 +306,7 @@
 .eppt-aside-heading {
   font-size: 11px;
   font-weight: 600;
-  color: #7c879b;
+  color: light-dark(#7c879b, var(--eppt-dark-blue, #9db3ff));
   letter-spacing: 1px;
   padding: 16px 10px;
   display: flex;
@@ -323,11 +323,11 @@
 }
 .eppt-thumb > span {
   font-size: 10px;
-  color: #939caf;
+  color: light-dark(#939caf, var(--eppt-dark-muted, #a3aab7));
 }
 .eppt-thumb > div {
-  background: white;
-  outline: 1px solid #e1e6ef;
+  background: light-dark(white, var(--eppt-dark-surface, #1b1d20));
+  outline: 1px solid light-dark(#e1e6ef, var(--eppt-dark-subtle, #30343b));
   border-radius: 5px;
   box-shadow: 0 2px 5px #263c6410;
 }
@@ -342,7 +342,7 @@
 .eppt-add-slide {
   width: 160px;
   margin: 10px 0 6px 18px;
-  border: 1px dashed #ccd5e6 !important;
+  border: 1px dashed light-dark(#ccd5e6, var(--eppt-dark-line, #3b4048)) !important;
   color: var(--accent) !important;
 }
 .eppt-page-actions {
@@ -367,21 +367,21 @@
   align-items: flex-start;
   justify-content: flex-start;
   padding: 72px 40px 28px;
-  background: #f4f5f7;
+  background: light-dark(#f4f5f7, var(--eppt-dark-raised, #22252a));
 }
 .eppt-slide-label {
   position: absolute;
   top: 18px;
   left: 28px;
   font-size: 11px;
-  color: #8390a4;
+  color: light-dark(#8390a4, var(--eppt-dark-blue, #9db3ff));
 }
 .eppt-slide-label span {
   margin-left: 18px;
-  color: #a2adbd;
+  color: light-dark(#a2adbd, var(--eppt-dark-muted, #a3aab7));
 }
 .eppt-stage-frame {
-  background: white;
+  background: light-dark(white, var(--eppt-dark-surface, #1b1d20));
   box-shadow: 0 7px 28px #3549691a;
   flex-shrink: 0;
   /* Centre when it fits; overflow starts at a reachable, non-negative origin. */
@@ -395,27 +395,27 @@
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  background: #fff;
+  background: light-dark(#fff, var(--eppt-dark-surface, #1b1d20));
   border-top: 1px solid var(--border);
   padding: 12px 24px;
   gap: 8px;
 }
 .eppt-notes label {
   font-size: 11px;
-  color: #7d8799;
+  color: light-dark(#7d8799, var(--eppt-dark-muted, #a3aab7));
 }
 .eppt-notes textarea {
   flex: 1;
   border: none;
   resize: none;
   outline: none;
-  color: #44536b;
+  color: light-dark(#44536b, var(--eppt-dark-blue, #9db3ff));
   background: transparent;
   font-size: 12px;
 }
 .eppt-properties {
   width: 240px;
-  background: white;
+  background: light-dark(white, var(--eppt-dark-surface, #1b1d20));
   border-left: 1px solid var(--border);
   flex-shrink: 0;
   overflow-y: auto;
@@ -428,13 +428,13 @@
   position: sticky;
   top: -4px;
   z-index: 2;
-  background: white;
+  background: light-dark(white, var(--eppt-dark-surface, #1b1d20));
   align-items: center;
   padding: 14px 4px;
 }
 .eppt-new-slide {
-  border: 1px solid #d7dbe2 !important;
-  background: white !important;
+  border: 1px solid light-dark(#d7dbe2, var(--eppt-dark-line, #3b4048)) !important;
+  background: light-dark(white, var(--eppt-dark-surface, #1b1d20)) !important;
 }
 .eppt-thumb.dragging {
   opacity: 0.4;
@@ -470,7 +470,7 @@
   gap: 5px;
   min-width: 64px;
   padding: 5px 14px !important;
-  color: #656b76 !important;
+  color: light-dark(#656b76, var(--eppt-dark-secondary, #c2c7d1)) !important;
 }
 .eppt-insert-tool.active {
   color: var(--accent) !important;
@@ -488,14 +488,14 @@
   left: 0;
   width: 354px;
   padding: 18px;
-  background: white;
-  border: 1px solid #dfe2e8;
+  background: light-dark(white, var(--eppt-dark-surface, #1b1d20));
+  border: 1px solid light-dark(#dfe2e8, var(--eppt-dark-line, #3b4048));
   border-radius: 10px;
   box-shadow: 0 8px 32px #1c273522;
 }
 .eppt-palette h3 {
   font-size: 13px;
-  color: #656b76;
+  color: light-dark(#656b76, var(--eppt-dark-secondary, #c2c7d1));
   margin: 0 0 16px;
   font-weight: 500;
 }
@@ -510,7 +510,7 @@
   align-items: center;
   gap: 12px;
   padding: 18px 4px;
-  background: #f7f8fa;
+  background: light-dark(#f7f8fa, var(--eppt-dark-surface, #1b1d20));
 }
 .eppt-palette-grid svg {
   width: 36px;
@@ -526,9 +526,9 @@
   align-items: center;
   gap: 4px;
   padding: 6px;
-  background: #fff;
+  background: light-dark(#fff, var(--eppt-dark-surface, #1b1d20));
   box-shadow: 0 3px 14px #26334b18;
-  border: 1px solid #dfe3e9;
+  border: 1px solid light-dark(#dfe3e9, var(--eppt-dark-subtle, #30343b));
   border-radius: 8px;
   white-space: nowrap;
   max-width: calc(100% - 24px);
@@ -542,7 +542,7 @@
 }
 .eppt-context-toolbar .active {
   color: var(--accent);
-  background: #e9eeff;
+  background: light-dark(#e9eeff, var(--eppt-dark-blue-bg, #263653));
 }
 .eppt-context-toolbar ~ .eppt-slide-label {
   display: none;
@@ -590,12 +590,12 @@
   gap: 4px;
 }
 .eppt-align button {
-  background: #f4f6fa;
+  background: light-dark(#f4f6fa, var(--eppt-dark-surface, #1b1d20));
 }
 .eppt-hint {
   font-size: 12px;
   line-height: 2;
-  color: #9aa4b5;
+  color: light-dark(#9aa4b5, var(--eppt-dark-muted, #a3aab7));
   padding: 18px 8px 35px;
 }
 .eppt-layer-heading {
@@ -615,11 +615,11 @@
   font-size: 12px;
 }
 .eppt-layers button > span {
-  color: #8290a7;
+  color: light-dark(#8290a7, var(--eppt-dark-blue, #9db3ff));
   margin-right: 10px;
 }
 .eppt-layers button.active {
-  background: #edf1ff;
+  background: light-dark(#edf1ff, var(--eppt-dark-blue-bg, #263653));
   color: var(--accent);
 }
 .eppt-status {
@@ -629,9 +629,9 @@
   align-items: center;
   justify-content: space-between;
   border-top: 1px solid var(--border);
-  background: #fff;
+  background: light-dark(#fff, var(--eppt-dark-surface, #1b1d20));
   padding: 0 18px;
-  color: #8b96a7;
+  color: light-dark(#8b96a7, var(--eppt-dark-muted, #a3aab7));
   font-size: 10px;
 }
 .eppt-status > div {
@@ -645,11 +645,11 @@
 }
 .eppt-empty {
   text-align: center;
-  color: #9ba5b5;
+  color: light-dark(#9ba5b5, var(--eppt-dark-muted, #a3aab7));
 }
 .eppt-alert {
-  background: #fff4db;
-  color: #86601c;
+  background: light-dark(#fff4db, var(--eppt-dark-amber-bg, #453723));
+  color: light-dark(#86601c, var(--eppt-dark-amber, #f7c47a));
   padding: 10px 24px;
   display: flex;
   justify-content: space-between;
@@ -665,7 +665,7 @@
 .eppt-data textarea {
   height: 140px;
   resize: vertical;
-  border: 1px solid #dce2eb;
+  border: 1px solid light-dark(#dce2eb, var(--eppt-dark-line, #3b4048));
   padding: 8px;
   font-size: 12px;
 }
@@ -718,9 +718,9 @@
   --accent: #3366ff;
   --border: #e3e5e9;
   --muted: #8c919b;
-  color: #373b43;
+  color: light-dark(#373b43, var(--eppt-dark-text, #f0f1f3));
   font-size: 14px;
-  background: #f5f6f7;
+  background: light-dark(#f5f6f7, var(--eppt-dark-raised, #22252a));
   min-width: 800px;
 }
 .eppt-header {
@@ -735,7 +735,7 @@
 }
 .eppt-logo span {
   font-size: 22px;
-  color: #444a59;
+  color: light-dark(#444a59, var(--eppt-dark-text, #f0f1f3));
 }
 .eppt-title {
   gap: 2px;
@@ -754,15 +754,15 @@
 }
 .eppt-document-menu button {
   font-size: 12px;
-  color: #646a75;
+  color: light-dark(#646a75, var(--eppt-dark-secondary, #c2c7d1));
   padding: 6px 8px;
 }
 .eppt-document-menu button span {
   margin-left: 8px;
-  color: #8c919b;
+  color: light-dark(#8c919b, var(--eppt-dark-muted, #a3aab7));
 }
 .eppt-document-menu button[aria-pressed="true"] {
-  background: #edf2ff;
+  background: light-dark(#edf2ff, var(--eppt-dark-blue-bg, #263653));
   color: var(--accent);
 }
 .eppt-history-actions {
@@ -783,7 +783,7 @@
   gap: 12px;
 }
 .eppt-header-actions > button:not(.eppt-primary) {
-  border: 1px solid #dfe2e7;
+  border: 1px solid light-dark(#dfe2e7, var(--eppt-dark-line, #3b4048));
   font-size: 12px;
   padding: 6px 12px;
 }
@@ -803,9 +803,9 @@
   height: 72px;
   padding: 0 16px 0 0;
   gap: 5px;
-  background: #fafbfc;
+  background: light-dark(#fafbfc, var(--eppt-dark-surface, #1b1d20));
   border-top: 1px solid var(--border);
-  border-bottom: 1px solid #dde0e5;
+  border-bottom: 1px solid light-dark(#dde0e5, var(--eppt-dark-line, #3b4048));
   z-index: 80;
 }
 .eppt-ribbon-options {
@@ -833,14 +833,14 @@
   align-self: stretch;
   border-right: 1px solid var(--border);
   margin-right: 16px;
-  background: white;
+  background: light-dark(white, var(--eppt-dark-surface, #1b1d20));
 }
 .eppt-split-button {
   display: flex;
-  border: 1px solid #cfd3db;
+  border: 1px solid light-dark(#cfd3db, var(--eppt-dark-line, #3b4048));
   border-radius: 6px;
   height: 34px;
-  background: #fff;
+  background: light-dark(#fff, var(--eppt-dark-surface, #1b1d20));
 }
 .eppt-split-button button {
   border-radius: 0;
@@ -851,17 +851,17 @@
   border-radius: 6px 0 0 6px;
 }
 .eppt-split-button button:last-child {
-  border-left: 1px solid #d8dbe2;
+  border-left: 1px solid light-dark(#d8dbe2, var(--eppt-dark-line, #3b4048));
   border-radius: 0 6px 6px 0;
   padding: 4px 8px;
 }
 .eppt-collapse-rail {
   font-size: 24px !important;
-  color: #9096a1 !important;
+  color: light-dark(#9096a1, var(--eppt-dark-muted, #a3aab7)) !important;
   padding: 2px !important;
 }
 .eppt-insert-tool {
-  color: #717783 !important;
+  color: light-dark(#717783, var(--eppt-dark-secondary, #c2c7d1)) !important;
   padding: 8px 10px !important;
   min-width: 61px;
   gap: 5px;
@@ -876,7 +876,7 @@
 .eppt-insert-tool:hover:not(:disabled),
 .eppt-insert-tool[aria-pressed="true"] {
   color: var(--accent) !important;
-  background: #eaf0ff;
+  background: light-dark(#eaf0ff, var(--eppt-dark-blue-bg, #263653));
 }
 .eppt-insert-tool:disabled {
   opacity: 0.4;
@@ -887,9 +887,9 @@
   align-items: center;
   flex-shrink: 0;
   height: 32px;
-  border: 1px solid #d4d8df;
+  border: 1px solid light-dark(#d4d8df, var(--eppt-dark-line, #3b4048));
   border-radius: 6px;
-  background: #fff;
+  background: light-dark(#fff, var(--eppt-dark-surface, #1b1d20));
 }
 .eppt-zoom-control select {
   border: 0 !important;
@@ -917,10 +917,10 @@
   width: 220px;
   padding: 16px 12px 20px;
   overflow-x: hidden;
-  background: #fff;
+  background: light-dark(#fff, var(--eppt-dark-surface, #1b1d20));
   position: relative;
   scrollbar-width: thin;
-  scrollbar-color: #cdd0d7 transparent;
+  scrollbar-color: light-dark(#cdd0d7, var(--eppt-dark-line, #3b4048)) transparent;
 }
 .eppt-slides.is-collapsed {
   display: none;
@@ -938,7 +938,7 @@
   font-size: 11px;
   font-variant-numeric: tabular-nums;
   text-align: right;
-  color: #7b818d;
+  color: light-dark(#7b818d, var(--eppt-dark-muted, #a3aab7));
 }
 .eppt-slide-row:has(.selected) .eppt-slide-number {
   color: var(--accent);
@@ -959,22 +959,22 @@
   border-radius: 6px !important;
   outline: none !important;
   box-shadow: none !important;
-  background: #fff;
+  background: light-dark(#fff, var(--eppt-dark-surface, #1b1d20));
 }
 .eppt-thumbnail::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
-  border: 1px solid #dddfe5;
+  border: 1px solid light-dark(#dddfe5, var(--eppt-dark-line, #3b4048));
   border-radius: inherit;
   pointer-events: none;
 }
 .eppt-thumb.selected .eppt-thumbnail::after {
-  border: 2px solid #3366ff;
+  border: 2px solid light-dark(#3366ff, var(--eppt-dark-blue-line, #556f9c));
 }
 .eppt-thumb:not(.selected):hover .eppt-thumbnail::after {
-  border-color: #a6baff;
+  border-color: light-dark(#a6baff, var(--eppt-dark-blue-line, #556f9c));
 }
 .eppt-workspace .eppt-thumb:focus-visible {
   outline-offset: 3px;
@@ -985,8 +985,8 @@
   bottom: 5px;
   font-size: 10px !important;
   padding: 3px 5px !important;
-  background: #ffffffee !important;
-  border: 1px solid #dfe2e8 !important;
+  background: light-dark(#ffffffee, color-mix(in srgb, var(--eppt-dark-surface, #1b1d20) 93.3%, transparent)) !important;
+  border: 1px solid light-dark(#dfe2e8, var(--eppt-dark-line, #3b4048)) !important;
   opacity: 0;
   box-shadow: 0 1px 3px #0001;
 }
@@ -1018,8 +1018,8 @@
   margin: 0 0 4px 28px;
   width: calc(100% - 28px);
   padding: 9px !important;
-  border: 1px dashed #d9dce3 !important;
-  color: #9299a4 !important;
+  border: 1px dashed light-dark(#d9dce3, var(--eppt-dark-line, #3b4048)) !important;
+  color: light-dark(#9299a4, var(--eppt-dark-muted, #a3aab7)) !important;
   background: none;
   font-size: 12px !important;
 }
@@ -1028,8 +1028,8 @@
   z-index: 100;
   width: 204px;
   padding: 6px;
-  background: #fff;
-  border: 1px solid #e0e3e8;
+  background: light-dark(#fff, var(--eppt-dark-surface, #1b1d20));
+  border: 1px solid light-dark(#e0e3e8, var(--eppt-dark-subtle, #30343b));
   box-shadow: 0 6px 24px #1d2b4526;
   border-radius: 8px;
 }
@@ -1045,15 +1045,15 @@
 .eppt-slide-menu kbd {
   font: inherit;
   font-size: 10px;
-  color: #979daa;
+  color: light-dark(#979daa, var(--eppt-dark-muted, #a3aab7));
 }
 .eppt-slide-menu hr {
   border: 0;
-  border-top: 1px solid #edf0f3;
+  border-top: 1px solid light-dark(#edf0f3, var(--eppt-dark-subtle, #30343b));
   margin: 5px;
 }
 .eppt-danger {
-  color: #dc4f52 !important;
+  color: light-dark(#dc4f52, var(--eppt-dark-red, #ff9a99)) !important;
 }
 .eppt-rename {
   margin-top: 8px;
@@ -1063,7 +1063,7 @@
 }
 .eppt-canvas-area {
   padding: 32px;
-  background: #f5f6f7;
+  background: light-dark(#f5f6f7, var(--eppt-dark-raised, #22252a));
   min-height: 160px;
 }
 .eppt-stage-frame {
@@ -1085,9 +1085,9 @@
   padding: 5px 8px;
   gap: 5px;
   border-radius: 5px;
-  border: 1px solid #dfe2e6;
+  border: 1px solid light-dark(#dfe2e6, var(--eppt-dark-line, #3b4048));
   box-shadow: 0 4px 14px #2835491a;
-  background: #fff;
+  background: light-dark(#fff, var(--eppt-dark-surface, #1b1d20));
 }
 .eppt-context-toolbar button {
   padding: 6px 9px;
@@ -1099,7 +1099,7 @@
   font-size: 13px;
 }
 .eppt-context-toolbar input {
-  border-color: #d6dbe3 !important;
+  border-color: light-dark(#d6dbe3, var(--eppt-dark-line, #3b4048)) !important;
 }
 .eppt-context-toolbar input[type="number"] {
   width: 52px;
@@ -1108,17 +1108,17 @@
   position: relative;
   min-height: 48px;
   padding: 13px 24px 7px;
-  border-top: 1px solid #e0e3e8;
+  border-top: 1px solid light-dark(#e0e3e8, var(--eppt-dark-subtle, #30343b));
   border-radius: 9px 9px 0 0;
   margin: 0 16px;
   box-shadow: 0 -1px 5px #00000004;
 }
 .eppt-notes textarea {
   font-size: 13px;
-  color: #515866;
+  color: light-dark(#515866, var(--eppt-dark-secondary, #c2c7d1));
 }
 .eppt-notes textarea::placeholder {
-  color: #a2a8b3;
+  color: light-dark(#a2a8b3, var(--eppt-dark-muted, #a3aab7));
 }
 .eppt-notes-resize {
   position: absolute;
@@ -1135,8 +1135,8 @@
 .eppt-notes-resize span {
   width: 18px;
   height: 3px;
-  border-top: 1px solid #bdc3cd;
-  border-bottom: 1px solid #bdc3cd;
+  border-top: 1px solid light-dark(#bdc3cd, var(--eppt-dark-line, #3b4048));
+  border-bottom: 1px solid light-dark(#bdc3cd, var(--eppt-dark-line, #3b4048));
 }
 .eppt-properties {
   width: 280px;
@@ -1146,10 +1146,10 @@
 .eppt-properties .eppt-aside-heading {
   padding: 12px 0;
   margin-bottom: 12px;
-  color: #3d4350;
+  color: light-dark(#3d4350, var(--eppt-dark-text, #f0f1f3));
   font-size: 14px;
   letter-spacing: 0;
-  border-bottom: 1px solid #edf0f3;
+  border-bottom: 1px solid light-dark(#edf0f3, var(--eppt-dark-subtle, #30343b));
   align-items: center;
 }
 .eppt-field-grid {
@@ -1164,7 +1164,7 @@
 .eppt-status {
   height: 24px;
   font-size: 10px;
-  color: #9096a0;
+  color: light-dark(#9096a0, var(--eppt-dark-muted, #a3aab7));
   border-top: 0;
   padding: 0 16px;
 }
@@ -1174,8 +1174,8 @@
   top: calc(100% - 1px);
   left: 14px;
   width: 454px;
-  background: #fff;
-  border: 1px solid #dce0e6;
+  background: light-dark(#fff, var(--eppt-dark-surface, #1b1d20));
+  border: 1px solid light-dark(#dce0e6, var(--eppt-dark-line, #3b4048));
   border-radius: 8px;
   box-shadow: 0 10px 32px #20304c26;
   padding: 18px;
@@ -1193,7 +1193,7 @@
 }
 .eppt-picker-heading button[aria-pressed="true"] {
   color: var(--accent);
-  background: #edf2ff;
+  background: light-dark(#edf2ff, var(--eppt-dark-blue-bg, #263653));
 }
 .eppt-layout-grid {
   display: grid;
@@ -1209,14 +1209,14 @@
 .eppt-layout-grid > button > span {
   display: block;
   padding: 8px 2px 0;
-  color: #747b87;
+  color: light-dark(#747b87, var(--eppt-dark-secondary, #c2c7d1));
 }
 .eppt-layout-sample {
   width: 199px;
   height: 112px;
   padding: 16px;
   border-radius: 4px;
-  border: 1px solid #e0e4ec;
+  border: 1px solid light-dark(#e0e4ec, var(--eppt-dark-subtle, #30343b));
   font-size: 8px;
 }
 .eppt-layout-sample.dark {
@@ -1224,8 +1224,8 @@
   color: white;
 }
 .eppt-layout-sample.light {
-  background: #fff;
-  color: #202328;
+  background: light-dark(#fff, var(--eppt-dark-surface, #1b1d20));
+  color: light-dark(#202328, var(--eppt-dark-text, #f0f1f3));
 }
 .eppt-layout-sample b {
   display: block;
@@ -1234,7 +1234,7 @@
 }
 .eppt-layout-sample small {
   font-size: 7px;
-  color: #9ca4b2;
+  color: light-dark(#9ca4b2, var(--eppt-dark-muted, #a3aab7));
 }
 .sample-agenda {
   display: grid;
@@ -1263,13 +1263,13 @@
 }
 .sample-columns hr {
   border: 0;
-  border-top: 1px solid #aeb4bf;
+  border-top: 1px solid light-dark(#aeb4bf, var(--eppt-dark-line, #3b4048));
   margin: 7px 0;
 }
 .eppt-layout-picker p {
   margin: 16px 0 0;
   font-size: 11px;
-  color: #9097a4;
+  color: light-dark(#9097a4, var(--eppt-dark-muted, #a3aab7));
 }
 .eppt-chart-data {
   margin-top: 24px;
@@ -1279,16 +1279,16 @@
   margin: 0 0 6px;
 }
 .eppt-chart-data p {
-  color: #89919e;
+  color: light-dark(#89919e, var(--eppt-dark-muted, #a3aab7));
   font-size: 11px;
   margin-bottom: 12px;
 }
 .eppt-chart-data [role="alert"] {
-  color: #c56c32;
+  color: light-dark(#c56c32, var(--eppt-dark-amber, #f7c47a));
   line-height: 1.5;
 }
 .eppt-data-grid {
-  border: 1px solid #e1e5eb;
+  border: 1px solid light-dark(#e1e5eb, var(--eppt-dark-subtle, #30343b));
   border-radius: 5px;
   overflow: hidden;
 }
@@ -1298,12 +1298,12 @@
   grid-template-columns: 1fr 70px 24px;
 }
 .eppt-data-grid-head {
-  background: #f5f7fa;
+  background: light-dark(#f5f7fa, var(--eppt-dark-surface, #1b1d20));
   font-size: 12px;
   padding: 8px;
 }
 .eppt-data-grid-row {
-  border-top: 1px solid #e5e8ee;
+  border-top: 1px solid light-dark(#e5e8ee, var(--eppt-dark-subtle, #30343b));
 }
 .eppt-data-grid-row input {
   width: 100%;
@@ -1318,7 +1318,7 @@
 }
 .eppt-data-grid-row button {
   padding: 0 !important;
-  color: #99a1ad;
+  color: light-dark(#99a1ad, var(--eppt-dark-muted, #a3aab7));
 }
 .eppt-data-grid-actions {
   display: flex;
@@ -1370,12 +1370,12 @@
   justify-content: space-between;
   padding: 0 0 16px;
   margin: 0 0 16px;
-  border-bottom: 1px solid #e8eaed;
+  border-bottom: 1px solid light-dark(#e8eaed, var(--eppt-dark-subtle, #30343b));
   font-size: 16px;
 }
 .eppt-palette h3 span {
   font-size: 12px;
-  color: #8a909b;
+  color: light-dark(#8a909b, var(--eppt-dark-muted, #a3aab7));
   font-weight: 400;
 }
 .eppt-chart-gallery .eppt-palette-grid {
@@ -1384,14 +1384,14 @@
 }
 .eppt-chart-gallery .eppt-palette-grid button {
   padding: 8px 6px 12px;
-  background: #f7f8fa;
+  background: light-dark(#f7f8fa, var(--eppt-dark-surface, #1b1d20));
   border: 1px solid transparent;
   border-radius: 8px;
   gap: 4px;
 }
 .eppt-chart-gallery .eppt-palette-grid button:hover {
-  background: #f0f4ff;
-  border-color: #89a5ff;
+  background: light-dark(#f0f4ff, var(--eppt-dark-hover, #2a2e35));
+  border-color: light-dark(#89a5ff, var(--eppt-dark-blue-line, #556f9c));
 }
 .eppt-chart-gallery .eppt-palette-grid .eppt-chart-swatch {
   width: 180px;
@@ -1412,8 +1412,8 @@
 .eppt-element-menu {
   position: fixed;
   z-index: 150;
-  background: #fff;
-  border: 1px solid #e0e3e8;
+  background: light-dark(#fff, var(--eppt-dark-surface, #1b1d20));
+  border: 1px solid light-dark(#e0e3e8, var(--eppt-dark-subtle, #30343b));
   box-shadow: 0 6px 24px #1d2b4526;
   border-radius: 8px;
   width: 190px;
@@ -1429,14 +1429,14 @@
 }
 .eppt-element-menu hr {
   border: 0;
-  border-top: 1px solid #edf0f3;
+  border-top: 1px solid light-dark(#edf0f3, var(--eppt-dark-subtle, #30343b));
   margin: 4px;
 }
 .eppt-table-overlay {
   position: relative;
   width: 100%;
   height: 100%;
-  color: #24314b;
+  color: light-dark(#24314b, var(--eppt-dark-blue, #9db3ff));
 }
 .eppt-table-overlay table {
   width: 100%;
@@ -1446,12 +1446,12 @@
   font-size: 18px;
 }
 .eppt-table-overlay td {
-  border: 1px solid #cdd5e4;
+  border: 1px solid light-dark(#cdd5e4, var(--eppt-dark-line, #3b4048));
   padding: 0;
   position: relative;
 }
 .eppt-table-overlay td.active {
-  outline: 2px solid #3366ff;
+  outline: 2px solid light-dark(#3366ff, var(--eppt-dark-blue-line, #556f9c));
   outline-offset: -2px;
 }
 .eppt-table-overlay td button,
@@ -1472,7 +1472,7 @@
   position: absolute;
   inset: 0;
   resize: none;
-  outline: 2px solid #3366ff;
+  outline: 2px solid light-dark(#3366ff, var(--eppt-dark-blue-line, #556f9c));
 }
 .eppt-table-overlay td button:hover {
   background: #3366ff12;
@@ -1485,8 +1485,8 @@
   display: flex;
   gap: 2px;
   padding: 5px;
-  background: white;
-  border: 1px solid #dfe3e9;
+  background: light-dark(white, var(--eppt-dark-surface, #1b1d20));
+  border: 1px solid light-dark(#dfe3e9, var(--eppt-dark-subtle, #30343b));
   border-radius: 6px;
   box-shadow: 0 3px 12px #26334b20;
   transform: scale(var(--eppt-ui-scale, 1));
@@ -1500,9 +1500,9 @@
 .eppt-table-add-row,
 .eppt-table-add-column {
   position: absolute;
-  background: #fff !important;
-  border: 1px solid #bdd0ff !important;
-  color: #3366ff !important;
+  background: light-dark(#fff, var(--eppt-dark-surface, #1b1d20)) !important;
+  border: 1px solid light-dark(#bdd0ff, var(--eppt-dark-blue-line, #556f9c)) !important;
+  color: light-dark(#3366ff, var(--eppt-dark-blue, #9db3ff)) !important;
   box-shadow: 0 2px 8px #26334b18;
   min-width: 26px;
   min-height: 26px;
@@ -1522,8 +1522,8 @@
   position: absolute;
   top: calc(100% + 44px);
   padding: 8px;
-  background: #fff3db;
-  color: #925300;
+  background: light-dark(#fff3db, var(--eppt-dark-amber-bg, #453723));
+  color: light-dark(#925300, var(--eppt-dark-amber, #f7c47a));
 }
 .eppt-shape-categories {
   display: flex;
@@ -1534,8 +1534,8 @@
   padding: 6px 10px;
 }
 .eppt-shape-categories button[aria-pressed="true"] {
-  background: #eaf0ff;
-  color: #3366ff;
+  background: light-dark(#eaf0ff, var(--eppt-dark-blue-bg, #263653));
+  color: light-dark(#3366ff, var(--eppt-dark-blue, #9db3ff));
 }
 .eppt-shape-gallery .eppt-palette-grid {
   max-height: 390px;
@@ -1550,13 +1550,13 @@
   overflow: visible;
 }
 .eppt-snap-guides line {
-  stroke: #3366ff;
+  stroke: light-dark(#3366ff, var(--eppt-dark-blue, #9db3ff));
   stroke-width: 1;
   stroke-dasharray: 5 3;
   vector-effect: non-scaling-stroke;
 }
 .eppt-snap-guides text {
-  fill: #3366ff;
+  fill: light-dark(#3366ff, var(--eppt-dark-blue, #9db3ff));
   font-size: 15px;
   paint-order: stroke;
   stroke: white;
@@ -1565,7 +1565,7 @@
 .eppt-chart-sheet {
   overflow: auto;
   max-height: 330px;
-  border: 1px solid #dfe3e9;
+  border: 1px solid light-dark(#dfe3e9, var(--eppt-dark-subtle, #30343b));
   border-radius: 6px;
 }
 .eppt-chart-sheet table {
@@ -1575,12 +1575,12 @@
 }
 .eppt-chart-sheet th,
 .eppt-chart-sheet td {
-  border: 1px solid #e5e8ee;
+  border: 1px solid light-dark(#e5e8ee, var(--eppt-dark-subtle, #30343b));
   min-width: 80px;
   padding: 3px;
 }
 .eppt-chart-sheet th {
-  background: #f6f8fb;
+  background: light-dark(#f6f8fb, var(--eppt-dark-surface, #1b1d20));
   position: sticky;
   top: 0;
   z-index: 1;
@@ -1611,7 +1611,7 @@
   flex-wrap: wrap;
 }
 .eppt-chart-options {
-  border-top: 1px solid #e6e9ef;
+  border-top: 1px solid light-dark(#e6e9ef, var(--eppt-dark-subtle, #30343b));
   padding: 12px 0;
 }
 .eppt-chart-options label {
@@ -1627,10 +1627,10 @@
 .eppt-import-dialog {
   width: min(520px, calc(100vw - 48px));
   box-sizing: border-box;
-  border: 1px solid #dfe3eb;
+  border: 1px solid light-dark(#dfe3eb, var(--eppt-dark-subtle, #30343b));
   border-radius: 14px;
   padding: 24px;
-  color: #252a34;
+  color: light-dark(#252a34, var(--eppt-dark-text, #f0f1f3));
   font:
     14px/1.6 Arial,
     "Microsoft YaHei",
@@ -1650,10 +1650,10 @@
   margin: 0;
 }
 .eppt-import-dialog p {
-  color: #697386;
+  color: light-dark(#697386, var(--eppt-dark-secondary, #c2c7d1));
 }
 .eppt-import-dialog .eppt-import-error {
-  color: #c93636;
+  color: light-dark(#c93636, var(--eppt-dark-red, #ff9a99));
 }
 .eppt-import-drop {
   display: flex;
@@ -1661,24 +1661,24 @@
   flex-direction: column;
   gap: 12px;
   padding: 28px 16px;
-  border: 1px dashed #b8c5df;
-  background: #f8faff;
+  border: 1px dashed light-dark(#b8c5df, var(--eppt-dark-blue-line, #556f9c));
+  background: light-dark(#f8faff, var(--eppt-dark-surface, #1b1d20));
   border-radius: 10px;
 }
 .eppt-import-drop.is-over {
-  border-color: #3366ff;
-  background: #edf2ff;
+  border-color: light-dark(#3366ff, var(--eppt-dark-blue-line, #556f9c));
+  background: light-dark(#edf2ff, var(--eppt-dark-blue-bg, #263653));
 }
 .eppt-import-drop > span {
   font-size: 30px;
-  color: #3366ff;
+  color: light-dark(#3366ff, var(--eppt-dark-blue, #9db3ff));
 }
 .eppt-import-drop strong {
   overflow-wrap: anywhere;
   text-align: center;
 }
 .eppt-import-drop small {
-  color: #778092;
+  color: light-dark(#778092, var(--eppt-dark-muted, #a3aab7));
 }
 .eppt-import-dialog footer {
   display: flex;
@@ -1724,55 +1724,55 @@
 .eppt-toolbar:has(.eppt-history-actions) { height: auto; min-height: 72px; }
 .eppt-flat-tools { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 5px; padding: 6px 0; }
 .eppt-toolbar:has(.eppt-history-actions) > .eppt-slide-create { min-height: 58px; }
-.eppt-toolbar-dropdown { position: absolute; top: 100%; left: 224px; z-index: 100; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 16px; width: min(650px, calc(100vw - 270px)); background: white; border: 1px solid #dce0e5; border-radius: 8px; box-shadow: 0 8px 28px #18233420; }
-.eppt-workspace .eppt-present-action { color: #365dea; background: #eaf0ff; width: 36px; height: 36px; padding: 6px; display: inline-flex; align-items: center; justify-content: center; }
-.eppt-workspace .eppt-comment-marker { color: #a66b00; background: #fff9e9; border: 1px solid #ecd497; border-radius: 6px; padding: 4px; display: inline-flex; align-items: center; justify-content: center; }
+.eppt-toolbar-dropdown { position: absolute; top: 100%; left: 224px; z-index: 100; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 16px; width: min(650px, calc(100vw - 270px)); background: light-dark(white, var(--eppt-dark-surface, #1b1d20)); border: 1px solid light-dark(#dce0e5, var(--eppt-dark-line, #3b4048)); border-radius: 8px; box-shadow: 0 8px 28px #18233420; }
+.eppt-workspace .eppt-present-action { color: light-dark(#365dea, var(--eppt-dark-blue, #9db3ff)); background: light-dark(#eaf0ff, var(--eppt-dark-blue-bg, #263653)); width: 36px; height: 36px; padding: 6px; display: inline-flex; align-items: center; justify-content: center; }
+.eppt-workspace .eppt-comment-marker { color: light-dark(#a66b00, var(--eppt-dark-amber, #f7c47a)); background: light-dark(#fff9e9, var(--eppt-dark-amber-bg, #453723)); border: 1px solid light-dark(#ecd497, var(--eppt-dark-amber-line, #846943)); border-radius: 6px; padding: 4px; display: inline-flex; align-items: center; justify-content: center; }
 .eppt-comment-highlight { position: absolute; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; }
 .eppt-comment-highlight-region { position: absolute; transform-origin: 0 0; background: #ffc54740; box-shadow: inset 0 0 0 1px #d99b2370; pointer-events: none; }
 @media print { .eppt-comment-highlight { display: none !important; } }
 .eppt-rail-views { display:flex; gap:4px; margin:0 0 8px 28px; }
-.eppt-rail-views button { flex:1; padding:5px; border:0; color:#737985; background:transparent; border-radius:5px; }
-.eppt-rail-views button[aria-pressed="true"] { color:#315efb; background:#eef2ff; }
-.eppt-page-actions { display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin:0 0 6px 28px; font-size:10px; color:#737985; }
-.eppt-page-actions button { border:1px solid #e1e4ea; background:#fff; border-radius:4px; padding:3px 5px; font-size:10px; }
-.eppt-rail-help { margin:0 0 12px 28px; font-size:10px; color:#8a909b; }
+.eppt-rail-views button { flex:1; padding:5px; border:0; color:light-dark(#737985, var(--eppt-dark-secondary, #c2c7d1)); background:transparent; border-radius:5px; }
+.eppt-rail-views button[aria-pressed="true"] { color:light-dark(#315efb, var(--eppt-dark-blue, #9db3ff)); background:light-dark(#eef2ff, var(--eppt-dark-blue-bg, #263653)); }
+.eppt-page-actions { display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin:0 0 6px 28px; font-size:10px; color:light-dark(#737985, var(--eppt-dark-secondary, #c2c7d1)); }
+.eppt-page-actions button { border:1px solid light-dark(#e1e4ea, var(--eppt-dark-subtle, #30343b)); background:light-dark(#fff, var(--eppt-dark-surface, #1b1d20)); border-radius:4px; padding:3px 5px; font-size:10px; }
+.eppt-rail-help { margin:0 0 12px 28px; font-size:10px; color:light-dark(#8a909b, var(--eppt-dark-muted, #a3aab7)); }
 .eppt-section-heading { display:flex; align-items:center; gap:4px; margin:6px 0 8px 28px; padding:5px 4px; border-radius:5px; }
-.eppt-section-heading.is-drop-target { background:#eaf0ff; outline:2px solid #5578ff; }
-.eppt-section-heading button { border:0; background:transparent; color:#535d70; padding:3px 0; font-size:11px; }
+.eppt-section-heading.is-drop-target { background:light-dark(#eaf0ff, var(--eppt-dark-blue-bg, #263653)); outline:2px solid light-dark(#5578ff, var(--eppt-dark-blue-line, #556f9c)); }
+.eppt-section-heading button { border:0; background:transparent; color:light-dark(#535d70, var(--eppt-dark-secondary, #c2c7d1)); padding:3px 0; font-size:11px; }
 .eppt-section-heading .eppt-section-title { flex:1; min-width:0; text-align:left; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; cursor:text; }
 .eppt-section-heading .eppt-section-toggle { flex:0 0 18px; }
 .eppt-section-heading .eppt-section-more { flex:0 0 24px; border-radius:4px; }
-.eppt-section-heading .eppt-section-more:hover { background:#eaf0ff; }
+.eppt-section-heading .eppt-section-more:hover { background:light-dark(#eaf0ff, var(--eppt-dark-blue-bg, #263653)); }
 .eppt-section-heading { flex-wrap:wrap; }
-.eppt-section-heading .eppt-section-name-input { flex:1; min-width:0; width:0; padding:3px 4px; font-size:11px; border:1px solid #365dea; border-radius:4px; }
-.eppt-section-error { width:100%; color:#b42318; font-size:11px; }
-.eppt-section-menu { position:fixed; z-index:120; width:220px; max-width:calc(100vw - 16px); padding:5px; border:1px solid #e1e4ea; border-radius:8px; background:#fff; box-shadow:0 6px 24px #18233426; }
-.eppt-section-menu button { display:block; width:100%; border:0; background:transparent; border-radius:4px; padding:9px 10px; text-align:left; font-size:12px; color:#363f50; cursor:pointer; }
-.eppt-section-menu button:hover,.eppt-section-menu button:focus-visible { background:#eef2ff; }
+.eppt-section-heading .eppt-section-name-input { flex:1; min-width:0; width:0; padding:3px 4px; font-size:11px; border:1px solid light-dark(#365dea, var(--eppt-dark-blue-line, #556f9c)); border-radius:4px; }
+.eppt-section-error { width:100%; color:light-dark(#b42318, var(--eppt-dark-red, #ff9a99)); font-size:11px; }
+.eppt-section-menu { position:fixed; z-index:120; width:220px; max-width:calc(100vw - 16px); padding:5px; border:1px solid light-dark(#e1e4ea, var(--eppt-dark-subtle, #30343b)); border-radius:8px; background:light-dark(#fff, var(--eppt-dark-surface, #1b1d20)); box-shadow:0 6px 24px #18233426; }
+.eppt-section-menu button { display:block; width:100%; border:0; background:transparent; border-radius:4px; padding:9px 10px; text-align:left; font-size:12px; color:light-dark(#363f50, var(--eppt-dark-text, #f0f1f3)); cursor:pointer; }
+.eppt-section-menu button:hover,.eppt-section-menu button:focus-visible { background:light-dark(#eef2ff, var(--eppt-dark-blue-bg, #263653)); }
 .eppt-page-tools { display:flex; align-items:center; gap:2px; border-right:1px solid var(--border); padding-right:6px; flex-shrink:0; }
 .eppt-page-tools .eppt-insert-tool { min-width:58px; }
-.eppt-section-form { position:relative; margin:8px 0 12px 28px; display:flex; flex-direction:column; gap:10px; padding:10px; border:1px solid #dce3f2; border-radius:8px; background:#f7f9ff; min-width:0; }
-.eppt-section-form label { display:flex; flex-direction:column; align-items:stretch; gap:6px; font-size:11px; color:#535d70; }
+.eppt-section-form { position:relative; margin:8px 0 12px 28px; display:flex; flex-direction:column; gap:10px; padding:10px; border:1px solid light-dark(#dce3f2, var(--eppt-dark-subtle, #30343b)); border-radius:8px; background:light-dark(#f7f9ff, var(--eppt-dark-surface, #1b1d20)); min-width:0; }
+.eppt-section-form label { display:flex; flex-direction:column; align-items:stretch; gap:6px; font-size:11px; color:light-dark(#535d70, var(--eppt-dark-secondary, #c2c7d1)); }
 .eppt-section-form input { width:100%; min-width:0; box-sizing:border-box; }
 .eppt-section-form-actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:6px; }
 .eppt-section-form button { position:static; padding:5px 10px; }
-.eppt-workspace .eppt-section-confirm { background:#365dea; color:#fff; border-color:#365dea; }
+.eppt-workspace .eppt-section-confirm { background:#365dea; color:#fff; border-color:light-dark(#365dea, var(--eppt-dark-blue-line, #556f9c)); }
 .eppt-section-assign { display:flex; flex-direction:column; gap:5px; font-size:12px; padding:6px 10px; }
 .eppt-section-assign select { width:100%; }
 .eppt-slide-row[hidden] { display:none; }
 .eppt-slide-number.is-hidden-slide { text-decoration:line-through; opacity:.65; }
-.eppt-hidden-badge { display:block; padding:3px; font-size:10px; color:#757c88; background:#f6f7f9; text-align:center; }
-.eppt-outline-content { padding:10px; min-height:48px; text-align:left; color:#363f50; font-size:11px; white-space:pre-wrap; overflow-wrap:anywhere; }
+.eppt-hidden-badge { display:block; padding:3px; font-size:10px; color:light-dark(#757c88, var(--eppt-dark-muted, #a3aab7)); background:light-dark(#f6f7f9, var(--eppt-dark-surface, #1b1d20)); text-align:center; }
+.eppt-outline-content { padding:10px; min-height:48px; text-align:left; color:light-dark(#363f50, var(--eppt-dark-text, #f0f1f3)); font-size:11px; white-space:pre-wrap; overflow-wrap:anywhere; }
 .eppt-outline-content strong,.eppt-outline-content span { display:block; }
-.eppt-outline-content span { margin-top:5px; color:#808693; }
+.eppt-outline-content span { margin-top:5px; color:light-dark(#808693, var(--eppt-dark-muted, #a3aab7)); }
 .eppt-thumb.is-outline.selected { box-shadow:0 0 0 2px #5578ff; }
 
 /* Selection formatting follows the reference's compact, contextual workflow. */
-.eppt-workspace { --accent: #3370ff; --border: #dee0e3; --muted: #8f959e; color: #1f2329; background: #f5f6f8; }
+.eppt-workspace { --accent: #3370ff; --border: #dee0e3; --muted: #8f959e; color: light-dark(#1f2329, var(--eppt-dark-text, #f0f1f3)); background: light-dark(#f5f6f8, var(--eppt-dark-raised, #22252a)); }
 .eppt-stage-frame { margin: 0 auto auto; animation: eppt-format-reveal 140ms ease-out; }
 .eppt-canvas-area { padding-top: 54px; }
 .eppt-insert-actions { display: flex; align-items: center; gap: 5px; margin: 0 auto; flex-shrink: 0; }
-.eppt-context-toolbar { min-height: 44px; padding: 5px 8px; gap: 3px; border-color: #dee0e3; border-radius: 4px; box-shadow: 0 3px 9px #1f232921; }
+.eppt-context-toolbar { min-height: 44px; padding: 5px 8px; gap: 3px; border-color: light-dark(#dee0e3, var(--eppt-dark-line, #3b4048)); border-radius: 4px; box-shadow: 0 3px 9px #1f232921; }
 .eppt-selection-format { display: flex; align-items: center; gap: 3px; min-width: max-content; }
 .eppt-context-toolbar[data-compact="true"] { padding: 5px; }
 .eppt-context-toolbar[data-compact="true"] .eppt-selection-format { gap: 1px; }
@@ -1783,98 +1783,98 @@
 .eppt-context-toolbar[data-compact="true"] .eppt-format-divider { margin: 0 2px; }
 .eppt-context-toolbar[data-narrow="true"] .eppt-selection-format > :is(.eppt-preset-menu, .eppt-font-menu, .eppt-font-stepper, .eppt-format-divider) { display: none; }
 .eppt-context-row { position: relative; }
-.eppt-element-menu { width: 220px; border-radius: 6px; padding: 5px; border-color: #dee0e3; font-size: 13px; }
+.eppt-element-menu { width: 220px; border-radius: 6px; padding: 5px; border-color: light-dark(#dee0e3, var(--eppt-dark-line, #3b4048)); font-size: 13px; }
 .eppt-element-menu .eppt-context-row > button { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 7px 10px; font-size: 13px; }
-.eppt-element-menu kbd { color: #8f959e; font-size: 12px; font-family: inherit; }
-.eppt-context-submenu { position: absolute; top: 0; left: 100%; width: 192px; padding: 5px; border: 1px solid #dee0e3; border-radius: 6px; background: white; box-shadow: 0 4px 12px #1f232921; }
+.eppt-element-menu kbd { color: light-dark(#8f959e, var(--eppt-dark-muted, #a3aab7)); font-size: 12px; font-family: inherit; }
+.eppt-context-submenu { position: absolute; top: 0; left: 100%; width: 192px; padding: 5px; border: 1px solid light-dark(#dee0e3, var(--eppt-dark-line, #3b4048)); border-radius: 6px; background: light-dark(white, var(--eppt-dark-surface, #1b1d20)); box-shadow: 0 4px 12px #1f232921; }
 .eppt-context-submenu button { width: 100%; text-align: left; padding: 7px 10px; font-size: 13px; }
 .eppt-zoom-control { flex-shrink: 0; margin-left: auto; gap: 3px; }
 .eppt-zoom-control input { width: 44px; border: 0; padding: 3px 0; text-align: center; background: transparent; font-size: 13px; }
 .eppt-selection-format > button, .eppt-format-trigger { height: 28px; min-width: 28px; display: inline-flex; justify-content: center; align-items: center; gap: 5px; padding: 3px 6px !important; font-size: 13px !important; border-radius: 4px !important; }
 .eppt-selection-format > button b { font-size: 17px; font-weight: 600; }
-.eppt-selection-format > button[aria-pressed="true"], .eppt-selection-format > button[aria-pressed="mixed"], .eppt-format-trigger[aria-expanded="true"] { background: #e8efff; color: #3370ff; }
+.eppt-selection-format > button[aria-pressed="true"], .eppt-selection-format > button[aria-pressed="mixed"], .eppt-format-trigger[aria-expanded="true"] { background: light-dark(#e8efff, var(--eppt-dark-blue-bg, #263653)); color: light-dark(#3370ff, var(--eppt-dark-blue, #9db3ff)); }
 .eppt-format-root { display: inline-flex; flex-shrink: 0; }
-.eppt-format-trigger .eppt-chevron { color: #8f959e; font-size: 13px; }
+.eppt-format-trigger .eppt-chevron { color: light-dark(#8f959e, var(--eppt-dark-muted, #a3aab7)); font-size: 13px; }
 .eppt-format-trigger > span:first-child:not(.eppt-current-color) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.eppt-format-divider { width: 1px; height: 18px; margin: 0 4px; background: #e5e6e8; }
+.eppt-format-divider { width: 1px; height: 18px; margin: 0 4px; background: light-dark(#e5e6e8, var(--eppt-dark-raised, #22252a)); }
 .eppt-preset-menu > button { width: 92px; justify-content: space-between; }
 .eppt-font-menu > button { width: 128px; justify-content: space-between; }
-.eppt-font-stepper { display: flex; align-items: center; height: 25px; border: 1px solid #d0d3d6; border-radius: 4px; overflow: hidden; margin: 0 2px; }
-.eppt-font-stepper button { width: 24px; height: 24px; padding: 0 !important; color: #8f959e; border-radius: 0 !important; }
-.eppt-font-stepper input { width: 44px !important; height: 24px; border: 0 !important; border-left: 1px solid #dee0e3 !important; border-right: 1px solid #dee0e3 !important; border-radius: 0 !important; text-align: center; padding: 0 2px !important; outline-offset: -2px; }
-.eppt-format-popover { position: fixed; z-index: 180; padding: 5px; border: 1px solid #dee0e3; border-radius: 7px; background: #fff; color: #1f2329; box-shadow: 0 5px 18px #1f232921; white-space: normal; max-width: calc(100vw - 16px); max-height: calc(100vh - 24px); overflow-y: auto; }
+.eppt-font-stepper { display: flex; align-items: center; height: 25px; border: 1px solid light-dark(#d0d3d6, var(--eppt-dark-line, #3b4048)); border-radius: 4px; overflow: hidden; margin: 0 2px; }
+.eppt-font-stepper button { width: 24px; height: 24px; padding: 0 !important; color: light-dark(#8f959e, var(--eppt-dark-muted, #a3aab7)); border-radius: 0 !important; }
+.eppt-font-stepper input { width: 44px !important; height: 24px; border: 0 !important; border-left: 1px solid light-dark(#dee0e3, var(--eppt-dark-line, #3b4048)) !important; border-right: 1px solid light-dark(#dee0e3, var(--eppt-dark-line, #3b4048)) !important; border-radius: 0 !important; text-align: center; padding: 0 2px !important; outline-offset: -2px; }
+.eppt-format-popover { position: fixed; z-index: 180; padding: 5px; border: 1px solid light-dark(#dee0e3, var(--eppt-dark-line, #3b4048)); border-radius: 7px; background: light-dark(#fff, var(--eppt-dark-surface, #1b1d20)); color: light-dark(#1f2329, var(--eppt-dark-text, #f0f1f3)); box-shadow: 0 5px 18px #1f232921; white-space: normal; max-width: calc(100vw - 16px); max-height: calc(100vh - 24px); overflow-y: auto; }
 .eppt-format-popover > button, .eppt-font-results > button { width: 100%; height: 32px; display: flex; align-items: center; gap: 9px; border-radius: 4px; padding: 5px 9px; text-align: left; font-size: 13px; }
-.eppt-format-popover button[aria-checked="true"] { color: #3370ff; }
+.eppt-format-popover button[aria-checked="true"] { color: light-dark(#3370ff, var(--eppt-dark-blue, #9db3ff)); }
 .eppt-menu-check { margin-left: auto; }
-.eppt-menu-icon { display: inline-flex; color: #646a73; }
-.eppt-format-popover hr { height: 1px; border: 0; background: #eff0f1; margin: 5px -5px; }
-.eppt-menu-caption { margin: 10px 9px 5px; color: #8f959e; font-size: 12px; }
-.eppt-font-search { display: flex; align-items: center; gap: 7px; margin: 2px; padding: 0 7px; border: 1px solid #d0d3d6; border-radius: 4px; color: #8f959e; }
+.eppt-menu-icon { display: inline-flex; color: light-dark(#646a73, var(--eppt-dark-secondary, #c2c7d1)); }
+.eppt-format-popover hr { height: 1px; border: 0; background: light-dark(#eff0f1, var(--eppt-dark-raised, #22252a)); margin: 5px -5px; }
+.eppt-menu-caption { margin: 10px 9px 5px; color: light-dark(#8f959e, var(--eppt-dark-muted, #a3aab7)); font-size: 12px; }
+.eppt-font-search { display: flex; align-items: center; gap: 7px; margin: 2px; padding: 0 7px; border: 1px solid light-dark(#d0d3d6, var(--eppt-dark-line, #3b4048)); border-radius: 4px; color: light-dark(#8f959e, var(--eppt-dark-muted, #a3aab7)); }
 .eppt-font-search input { width: 100%; height: 28px; border: 0 !important; padding: 4px 0 !important; outline: 0; }
-.eppt-font-search:focus-within { border-color: #3370ff; box-shadow: 0 0 0 1px #3370ff; }
+.eppt-font-search:focus-within { border-color: light-dark(#3370ff, var(--eppt-dark-blue-line, #556f9c)); box-shadow: 0 0 0 1px #3370ff; }
 .eppt-font-results { max-height: 300px; overflow-y: auto; }
-.eppt-selection-kind { padding: 0 6px; color: #646a73; font-size: 13px; }
+.eppt-selection-kind { padding: 0 6px; color: light-dark(#646a73, var(--eppt-dark-secondary, #c2c7d1)); font-size: 13px; }
 .eppt-outline-width { width: 44px !important; height: 28px; text-align: center; }
 .eppt-shape-presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
 .eppt-shape-presets button { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 7px; font-size: 12px; padding: 10px 5px; }
 .eppt-shape-presets button > span { width: 32px; height: 24px; border-radius: 3px; }
 .eppt-link-popover { padding: 9px; }
-.eppt-link-popover label { display: flex; flex-direction: column; gap: 8px; color: #646a73; font-size: 12px; }
+.eppt-link-popover label { display: flex; flex-direction: column; gap: 8px; color: light-dark(#646a73, var(--eppt-dark-secondary, #c2c7d1)); font-size: 12px; }
 .eppt-link-popover input { width: 100%; }
 .eppt-link-popover > div { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
-.eppt-link-popover p { color: #d83931; font-size: 12px; }
+.eppt-link-popover p { color: light-dark(#d83931, var(--eppt-dark-red, #ff9a99)); font-size: 12px; }
 .eppt-color-popover { padding: 4px 7px 2px; }
 .eppt-color-letter { line-height: 18px; font-size: 17px; }
-.eppt-color-label { color: #646a73; font-size: 12px; padding: 6px 0 10px; border-bottom: 1px solid #dee0e3; }
-.eppt-color-tabs { display: flex; gap: 14px; border-bottom: 1px solid #dee0e3; }
+.eppt-color-label { color: light-dark(#646a73, var(--eppt-dark-secondary, #c2c7d1)); font-size: 12px; padding: 6px 0 10px; border-bottom: 1px solid light-dark(#dee0e3, var(--eppt-dark-line, #3b4048)); }
+.eppt-color-tabs { display: flex; gap: 14px; border-bottom: 1px solid light-dark(#dee0e3, var(--eppt-dark-line, #3b4048)); }
 .eppt-color-tabs button { position: relative; padding: 6px 0 10px !important; min-width: 0; font-size: 12px !important; border-radius: 0; }
-.eppt-color-tabs button[aria-selected="true"] { color: #3370ff; }
+.eppt-color-tabs button[aria-selected="true"] { color: light-dark(#3370ff, var(--eppt-dark-blue, #9db3ff)); }
 .eppt-color-tabs button[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; height: 2px; bottom: 0; background: #3370ff; border-radius: 2px; }
-.eppt-color-heading { margin: 16px 0 8px; color: #8f959e; font-size: 12px; }
+.eppt-color-heading { margin: 16px 0 8px; color: light-dark(#8f959e, var(--eppt-dark-muted, #a3aab7)); font-size: 12px; }
 .eppt-color-swatches { display: grid; grid-template-columns: repeat(8, 20px); justify-content: space-between; gap: 8px 0; }
 .eppt-color-swatches .eppt-color-swatch { display: block; min-width: 20px; width: 20px; height: 20px; padding: 0 !important; border-radius: 50%; border: 1px solid #1f232908; }
 .eppt-color-swatch[aria-pressed="true"] { outline: 2px solid #3370ff; outline-offset: 2px; box-shadow: 0 0 0 1px #fff inset; }
-.eppt-more-colors, .eppt-color-none { display: flex; align-items: center; width: 100%; gap: 8px; padding: 9px 0 !important; margin-top: 8px; border-top: 1px solid #eff0f1 !important; border-radius: 0 !important; font-size: 12px !important; }
-.eppt-more-colors > span:last-child { margin-left: auto; color: #8f959e; font-size: 18px; }
+.eppt-more-colors, .eppt-color-none { display: flex; align-items: center; width: 100%; gap: 8px; padding: 9px 0 !important; margin-top: 8px; border-top: 1px solid light-dark(#eff0f1, var(--eppt-dark-subtle, #30343b)) !important; border-radius: 0 !important; font-size: 12px !important; }
+.eppt-more-colors > span:last-child { margin-left: auto; color: light-dark(#8f959e, var(--eppt-dark-muted, #a3aab7)); font-size: 18px; }
 .eppt-spectrum { display: block; width: 16px; height: 16px; border-radius: 50%; background: conic-gradient(red, #f6df26, #3bbb4d, #22ccce, #3370ff, #b520e8, red); }
 .eppt-current-color { display: block; width: 24px; height: 24px; border-radius: 50%; border: 1px solid #1f232914; }
-.eppt-current-color.empty { background: repeating-conic-gradient(#dee0e3 0% 25%, #fff 0% 50%); background-size: 6px 6px; position: relative; }
+.eppt-current-color.empty { background: repeating-conic-gradient(light-dark(#dee0e3, var(--eppt-dark-raised, #22252a)) 0% 25%, light-dark(#fff, var(--eppt-dark-surface, #1b1d20)) 0% 50%); background-size: 6px 6px; position: relative; }
 .eppt-current-color.empty::after { content: ""; position: absolute; width: 27px; height: 1px; background: #f54a45; transform: rotate(-45deg); left: -2px; top: 10px; box-shadow: 0 0 0 1px #fff; }
 .eppt-color-circle-root > button { padding: 0 !important; min-width: 28px; }
 .eppt-custom-color { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 12px; }
 .eppt-custom-color input { width: 132px; }
-.eppt-color-popover [role="alert"] { margin: 4px 0; color: #d83931; font-size: 12px; }
-.eppt-properties { width: 294px; flex-basis: 294px; min-width: 294px; padding: 0 16px 22px; background: #fff; border-left: 1px solid #dee0e3; }
+.eppt-color-popover [role="alert"] { margin: 4px 0; color: light-dark(#d83931, var(--eppt-dark-red, #ff9a99)); font-size: 12px; }
+.eppt-properties { width: 294px; flex-basis: 294px; min-width: 294px; padding: 0 16px 22px; background: light-dark(#fff, var(--eppt-dark-surface, #1b1d20)); border-left: 1px solid light-dark(#dee0e3, var(--eppt-dark-line, #3b4048)); }
 .eppt-properties .eppt-aside-heading { height: 62px; display: flex; align-items: center; font-size: 14px; font-weight: 500; margin: 0; border-bottom: 0; }
 .eppt-properties .eppt-aside-heading button { font-size: 21px; font-weight: 300; padding: 3px; }
-.eppt-element-geometry { padding-bottom: 14px; border-bottom: 1px solid #dee0e3; }
-.eppt-panel-segments { display: flex; align-items: center; border: 1px solid #d7d9dc; border-radius: 4px; height: 29px; overflow: hidden; }
+.eppt-element-geometry { padding-bottom: 14px; border-bottom: 1px solid light-dark(#dee0e3, var(--eppt-dark-line, #3b4048)); }
+.eppt-panel-segments { display: flex; align-items: center; border: 1px solid light-dark(#d7d9dc, var(--eppt-dark-line, #3b4048)); border-radius: 4px; height: 29px; overflow: hidden; }
 .eppt-panel-segments > button { flex: 1; height: 27px; min-width: 0; display: flex; align-items: center; justify-content: center; padding: 3px !important; border-radius: 3px; position: relative; font-size: 16px; }
-.eppt-panel-segments > button + button::before { content: ""; position: absolute; left: 0; top: 5px; bottom: 5px; width: 1px; background: #dee0e3; }
-.eppt-panel-segments > button[aria-pressed="true"] { color: #3370ff; background: #e8efff; }
-.eppt-object-arrange { margin: 6px 0 12px; color: #8f959e; }
+.eppt-panel-segments > button + button::before { content: ""; position: absolute; left: 0; top: 5px; bottom: 5px; width: 1px; background: light-dark(#dee0e3, var(--eppt-dark-raised, #22252a)); }
+.eppt-panel-segments > button[aria-pressed="true"] { color: light-dark(#3370ff, var(--eppt-dark-blue, #9db3ff)); background: light-dark(#e8efff, var(--eppt-dark-blue-bg, #263653)); }
+.eppt-object-arrange { margin: 6px 0 12px; color: light-dark(#8f959e, var(--eppt-dark-muted, #a3aab7)); }
 .eppt-geometry-grid, .eppt-inset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.eppt-number-field { display: flex; align-items: center; gap: 6px; border: 1px solid #d7d9dc; border-radius: 4px; height: 29px; min-width: 0; padding: 0 7px; }
-.eppt-number-field > span { color: #8f959e; font-size: 12px; flex-shrink: 0; }
+.eppt-number-field { display: flex; align-items: center; gap: 6px; border: 1px solid light-dark(#d7d9dc, var(--eppt-dark-line, #3b4048)); border-radius: 4px; height: 29px; min-width: 0; padding: 0 7px; }
+.eppt-number-field > span { color: light-dark(#8f959e, var(--eppt-dark-muted, #a3aab7)); font-size: 12px; flex-shrink: 0; }
 .eppt-number-field input { width: 100%; min-width: 0; border: 0 !important; padding: 3px 0 !important; background: transparent !important; font-size: 13px; outline: 0; }
-.eppt-number-field:focus-within { border-color: #3370ff; box-shadow: 0 0 0 1px #3370ff; }
-.eppt-geometry-lock { text-align: left; color: #8f959e; border: 1px solid #d7d9dc !important; height: 29px; padding: 3px 7px !important; }
+.eppt-number-field:focus-within { border-color: light-dark(#3370ff, var(--eppt-dark-blue-line, #556f9c)); box-shadow: 0 0 0 1px #3370ff; }
+.eppt-geometry-lock { text-align: left; color: light-dark(#8f959e, var(--eppt-dark-muted, #a3aab7)); border: 1px solid light-dark(#d7d9dc, var(--eppt-dark-line, #3b4048)) !important; height: 29px; padding: 3px 7px !important; }
 .eppt-text-format-panel h3 { font-size: 12px; font-weight: 500; margin: 20px 0 9px; }
 .eppt-text-format-panel > .eppt-preset-menu { width: 100%; margin-bottom: 6px; }
-.eppt-text-format-panel > .eppt-preset-menu > button { width: 100%; border: 1px solid #d7d9dc; height: 29px; }
+.eppt-text-format-panel > .eppt-preset-menu > button { width: 100%; border: 1px solid light-dark(#d7d9dc, var(--eppt-dark-line, #3b4048)); height: 29px; }
 .eppt-panel-font-row { display: flex; gap: 6px; margin-bottom: 6px; }
 .eppt-panel-font-row .eppt-font-menu { min-width: 0; flex: 1; }
-.eppt-panel-font-row .eppt-font-menu > button { width: 100%; border: 1px solid #d7d9dc; height: 29px; }
+.eppt-panel-font-row .eppt-font-menu > button { width: 100%; border: 1px solid light-dark(#d7d9dc, var(--eppt-dark-line, #3b4048)); height: 29px; }
 .eppt-panel-font-row > .eppt-number-field { width: 66px; }
-.eppt-panel-color-row { display: flex; align-items: center; justify-content: space-between; min-height: 40px; gap: 12px; font-size: 12px; color: #646a73; }
+.eppt-panel-color-row { display: flex; align-items: center; justify-content: space-between; min-height: 40px; gap: 12px; font-size: 12px; color: light-dark(#646a73, var(--eppt-dark-secondary, #c2c7d1)); }
 .eppt-panel-paragraph-row { display: flex; gap: 6px; margin: 6px 0; }
 .eppt-panel-paragraph-row > * { flex: 1; min-width: 0; }
-.eppt-panel-paragraph-row > .eppt-format-root > button { border: 1px solid #d7d9dc; width: 100%; justify-content: space-between; }
+.eppt-panel-paragraph-row > .eppt-format-root > button { border: 1px solid light-dark(#d7d9dc, var(--eppt-dark-line, #3b4048)); width: 100%; justify-content: space-between; }
 .eppt-inset-grid { margin-bottom: 14px; }
-.eppt-paragraph-details { margin-top: 12px; color: #646a73; font-size: 12px; }
+.eppt-paragraph-details { margin-top: 12px; color: light-dark(#646a73, var(--eppt-dark-secondary, #c2c7d1)); font-size: 12px; }
 .eppt-paragraph-details summary { cursor: pointer; padding: 7px 0; }
 .eppt-text-format-panel > .eppt-number-field { margin-top: 10px; }
-.eppt-painter-status { position: absolute; bottom: 76px; left: 50%; transform: translateX(-50%); z-index: 90; display: flex; align-items: center; gap: 12px; max-width: calc(100% - 24px); padding: 6px 12px; color: #244a98; background: #edf3ff; border: 1px solid #dbe5fa; border-radius: 6px; font-size: 12px; }
+.eppt-painter-status { position: absolute; bottom: 76px; left: 50%; transform: translateX(-50%); z-index: 90; display: flex; align-items: center; gap: 12px; max-width: calc(100% - 24px); padding: 6px 12px; color: light-dark(#244a98, var(--eppt-dark-blue, #9db3ff)); background: light-dark(#edf3ff, var(--eppt-dark-blue-bg, #263653)); border: 1px solid light-dark(#dbe5fa, var(--eppt-dark-subtle, #30343b)); border-radius: 6px; font-size: 12px; }
 .eppt-format-trigger, .eppt-selection-format > button, .eppt-panel-segments button { transition: background-color 120ms ease, color 120ms ease; }
 .eppt-context-toolbar, .eppt-format-popover, .eppt-properties:not([hidden]) { animation: eppt-format-reveal 110ms ease-out; }
 @keyframes eppt-format-reveal { from { opacity: 0; } to { opacity: 1; } }
@@ -1889,51 +1889,51 @@
 .eppt-table-overlay .eppt-table-grid td > button { position:absolute; inset:0; display:flex; align-items:center; justify-content:inherit; user-select:none; line-height:1.35; }
 .eppt-table-overlay .eppt-table-grid td > button > span { display:block; width:100%; }
 .eppt-table-overlay .eppt-table-grid td:has(button) { cursor:cell; }
-.eppt-table-overlay td.eppt-table-cell-selected { outline:2px solid #3370ff; outline-offset:-2px; }
+.eppt-table-overlay td.eppt-table-cell-selected { outline:2px solid light-dark(#3370ff, var(--eppt-dark-blue-line, #556f9c)); outline-offset:-2px; }
 .eppt-table-overlay td.eppt-table-cell-selected::after { content:""; position:absolute; inset:1px; background:#3370ff12; pointer-events:none; }
 .eppt-table-overlay td textarea { z-index:2; line-height:1.35; }
 .eppt-table-commands.eppt-selection-format { position:fixed; z-index:95; bottom:auto; transform:none; min-height:42px; max-width:calc(100vw - 16px); overflow-x:auto; overflow-y:visible; font-size:13px; white-space:nowrap; }
 .eppt-table-commands button { flex-shrink:0; }
-.eppt-table-move { cursor:move; touch-action:none; color:#646a73; }
+.eppt-table-move { cursor:move; touch-action:none; color:light-dark(#646a73, var(--eppt-dark-secondary, #c2c7d1)); }
 .eppt-table-font-size { width:42px; height:27px; padding:3px !important; text-align:center; font-size:13px; }
-.eppt-table-selection-count { color:#8f959e; font-size:11px; padding:0 5px; }
+.eppt-table-selection-count { color:light-dark(#8f959e, var(--eppt-dark-muted, #a3aab7)); font-size:11px; padding:0 5px; }
 .eppt-table-options { display:flex; flex-direction:column; gap:5px; padding:4px; }
 .eppt-table-options > .eppt-font-menu, .eppt-table-options > .eppt-font-menu > button { width:100%; }
-.eppt-table-options > .eppt-font-menu > button { border:1px solid #dee0e3; justify-content:space-between; }
+.eppt-table-options > .eppt-font-menu > button { border:1px solid light-dark(#dee0e3, var(--eppt-dark-line, #3b4048)); justify-content:space-between; }
 .eppt-table-options > button { width:100%; text-align:left; padding:6px 8px; font-size:13px; }
 .eppt-table-options .eppt-panel-segments button { min-width:0; }
 .eppt-table-column-heads { position:absolute; left:0; right:0; top:-24px; height:23px; display:flex; }
 .eppt-table-row-heads { position:absolute; top:0; bottom:0; left:-24px; width:23px; display:flex; flex-direction:column; }
-.eppt-table-column-heads button,.eppt-table-row-heads button,.eppt-table-corner { padding:0 !important; border:1px solid #dee0e3 !important; border-radius:0 !important; background:#f5f6f8 !important; color:#646a73; font-size:13px; min-width:0; min-height:0; }
-.eppt-table-column-heads button[aria-pressed="true"],.eppt-table-row-heads button[aria-pressed="true"] { color:#3370ff; background:#e8efff !important; }
+.eppt-table-column-heads button,.eppt-table-row-heads button,.eppt-table-corner { padding:0 !important; border:1px solid light-dark(#dee0e3, var(--eppt-dark-line, #3b4048)) !important; border-radius:0 !important; background:light-dark(#f5f6f8, var(--eppt-dark-raised, #22252a)) !important; color:light-dark(#646a73, var(--eppt-dark-secondary, #c2c7d1)); font-size:13px; min-width:0; min-height:0; }
+.eppt-table-column-heads button[aria-pressed="true"],.eppt-table-row-heads button[aria-pressed="true"] { color:light-dark(#3370ff, var(--eppt-dark-blue, #9db3ff)); background:light-dark(#e8efff, var(--eppt-dark-blue-bg, #263653)) !important; }
 .eppt-table-corner { position:absolute; top:-24px; left:-24px; width:23px; height:23px; }
 .eppt-table-resizers { position:absolute; inset:0; pointer-events:none; z-index:4; }
 .eppt-table-resize-column { position:absolute; top:0; bottom:0; width:7px; margin-left:-3px; cursor:col-resize; pointer-events:auto; touch-action:none; }
 .eppt-table-resize-row { position:absolute; left:0; right:0; height:7px; margin-top:-3px; cursor:row-resize; pointer-events:auto; touch-action:none; }
 .eppt-table-resize-column:hover,.eppt-table-resize-column:focus-visible { background:#3370ff66; outline:0; }
 .eppt-table-resize-row:hover,.eppt-table-resize-row:focus-visible { background:#3370ff66; outline:0; }
-.eppt-table-message { z-index:9; width:340px; padding:10px; border:1px solid #f8d9b0; border-radius:4px; transform:scale(var(--eppt-ui-scale,1)); transform-origin:left top; font-size:12px; }
+.eppt-table-message { z-index:9; width:340px; padding:10px; border:1px solid light-dark(#f8d9b0, var(--eppt-dark-amber-line, #846943)); border-radius:4px; transform:scale(var(--eppt-ui-scale,1)); transform-origin:left top; font-size:12px; }
 .eppt-table-message textarea { display:block; width:100%; min-height:56px; margin:8px 0; }
-.eppt-table-message button { display:block; margin-top:8px; border:1px solid #d7d9dc; padding:4px 8px; font-size:12px; background:white; }
-.eppt-current-color.mixed { background:linear-gradient(135deg,#dfe0e3 0 50%,white 50% 100%); border-color:#bbbfc4; }
+.eppt-table-message button { display:block; margin-top:8px; border:1px solid light-dark(#d7d9dc, var(--eppt-dark-line, #3b4048)); padding:4px 8px; font-size:12px; background:light-dark(white, var(--eppt-dark-surface, #1b1d20)); }
+.eppt-current-color.mixed { background:linear-gradient(135deg,light-dark(#dfe0e3, var(--eppt-dark-raised, #22252a)) 0 50%,light-dark(white, var(--eppt-dark-surface, #1b1d20)) 50% 100%); border-color:light-dark(#bbbfc4, var(--eppt-dark-line, #3b4048)); }
 .eppt-toolbar { flex-shrink:0; }
 .eppt-table-resize-column,.eppt-table-resize-row { pointer-events:none; }
 .eppt-table-resize-column:hover,.eppt-table-resize-row:hover,.eppt-table-resize-column:focus-visible,.eppt-table-resize-row:focus-visible { background:transparent; }
 .eppt-table-resize-column:is(:hover,:focus-visible) > i,.eppt-table-resize-row:is(:hover,:focus-visible) > i { background:#3370ff66; }
 .eppt-table-overlay td.eppt-table-cell-selected { outline:none; }
-.eppt-table-range { position:absolute; border:2px solid #3370ff; box-sizing:border-box; pointer-events:none; z-index:5; }
+.eppt-table-range { position:absolute; border:2px solid light-dark(#3370ff, var(--eppt-dark-blue-line, #556f9c)); box-sizing:border-box; pointer-events:none; z-index:5; }
 
 .eppt-image-preview-trigger {
   position: absolute; top: calc(4px * var(--eppt-ui-scale, 1)); right: calc(4px * var(--eppt-ui-scale, 1));
   width: calc(28px * var(--eppt-ui-scale, 1)); height: calc(28px * var(--eppt-ui-scale, 1));
   display: grid; place-items: center; padding: 0; pointer-events: auto;
-  border: 1px solid #d0d3d6; border-radius: 5px; background: #fff; color: #3370ff; cursor: pointer;
+  border: 1px solid light-dark(#d0d3d6, var(--eppt-dark-line, #3b4048)); border-radius: 5px; background: light-dark(#fff, var(--eppt-dark-surface, #1b1d20)); color: light-dark(#3370ff, var(--eppt-dark-blue, #9db3ff)); cursor: pointer;
 }
 .eppt-image-preview-trigger svg { width: calc(16px * var(--eppt-ui-scale, 1)); height: calc(16px * var(--eppt-ui-scale, 1)); }
 .eppt-image-preview { position: fixed; inset: 0; z-index: 10000; background: #14171cef; color: #fff; outline: 0; isolation: isolate; }
-.eppt-image-preview button { appearance: none; display: inline-flex; align-items: center; justify-content: center; min-width: 36px; height: 36px; padding: 0 10px; border: 0; border-radius: 5px; background: #ffffff14; color: #fff; font: inherit; cursor: pointer; }
-.eppt-image-preview button:hover:not(:disabled) { background: #ffffff28; }
-.eppt-image-preview button:focus-visible { outline: 2px solid #9bb8ff; outline-offset: 2px; }
+.eppt-image-preview button { appearance: none; display: inline-flex; align-items: center; justify-content: center; min-width: 36px; height: 36px; padding: 0 10px; border: 0; border-radius: 5px; background: light-dark(#ffffff14, color-mix(in srgb, var(--eppt-dark-surface, #1b1d20) 7.8%, transparent)); color: #fff; font: inherit; cursor: pointer; }
+.eppt-image-preview button:hover:not(:disabled) { background: light-dark(#ffffff28, color-mix(in srgb, var(--eppt-dark-hover, #2a2e35) 15.7%, transparent)); }
+.eppt-image-preview button:focus-visible { outline: 2px solid light-dark(#9bb8ff, var(--eppt-dark-blue-line, #556f9c)); outline-offset: 2px; }
 .eppt-image-preview button:disabled { opacity: .3; cursor: default; }
 .eppt-image-preview-toolbar { position: absolute; inset: 12px 16px auto; display: flex; gap: 6px; align-items: center; z-index: 2; font-size: 14px; }
 .eppt-image-preview-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1944,10 +1944,22 @@
 .eppt-image-preview-previous { left: 12px; }
 .eppt-image-preview-next { right: 12px; }
 .eppt-image-preview-position { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); font-size: 14px; }
-.eppt-image-preview-error { display: grid; justify-items: center; gap: 16px; color: #cbd0d8; text-align: center; }
+.eppt-image-preview-error { display: grid; justify-items: center; gap: 16px; color: light-dark(#cbd0d8, var(--eppt-dark-muted, #a3aab7)); text-align: center; }
 @media (max-width: 520px) {
   .eppt-image-preview-viewport { inset: 60px 42px 48px; }
   .eppt-image-preview-previous { left: 3px; }
   .eppt-image-preview-next { right: 3px; }
   .eppt-image-preview-toolbar { left: 12px; right: 12px; gap: 3px; }
+}
+
+:where(.eppt-workspace, .eppt-slide, .eppt-preview)[data-color-mode="light"] { color-scheme: light; }
+:where(.eppt-workspace, .eppt-slide, .eppt-preview)[data-color-mode="dark"] {
+  color-scheme: dark;
+  color: #f0f1f3;
+}
+.eppt-workspace[data-color-mode="dark"] {
+  --accent: #9db3ff;
+  --border: #3b4048;
+  --muted: #a3aab7;
+  background: #121314;
 }

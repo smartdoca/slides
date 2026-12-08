@@ -1,7 +1,8 @@
+import { viewColor, type ColorMode } from "./appearance";
 import type { CSSProperties } from "react";
 import type { TextLeaf, TextParagraph } from "../model/types";
 import { paragraphMarkers, safeTextLink } from "../model/text-format";
-export function leafStyle(leaf: TextLeaf): CSSProperties {
+export function leafStyle(leaf: TextLeaf, mode: ColorMode = "light"): CSSProperties {
   return {
     fontFamily: leaf.fontFamily ?? 'Arial, "Microsoft YaHei", sans-serif',
     fontSize:
@@ -13,8 +14,8 @@ export function leafStyle(leaf: TextLeaf): CSSProperties {
         : leaf.script === "subscript"
           ? "sub"
           : undefined,
-    color: leaf.color,
-    backgroundColor: leaf.backgroundColor,
+    color: viewColor(leaf.color, mode, "text"),
+    backgroundColor: viewColor(leaf.backgroundColor, mode, "surface"),
     letterSpacing: leaf.letterSpacing === undefined ? undefined : (leaf.letterSpacing * 96) / 72,
     fontWeight: leaf.bold ? 700 : 400,
     fontStyle: leaf.italic ? "italic" : "normal",
@@ -45,9 +46,11 @@ export function paragraphStyle(p: TextParagraph): CSSProperties {
 export function RichTextView({
   paragraphs,
   interactiveLinks = false,
+  colorMode = "light",
 }: {
   paragraphs: TextParagraph[];
   interactiveLinks?: boolean;
+  colorMode?: ColorMode;
 }) {
   const markers = paragraphMarkers(paragraphs);
   return (
@@ -68,7 +71,7 @@ export function RichTextView({
             </span>
           )}
           {p.children.map((leaf, j) => (
-            <span key={j} style={leafStyle(leaf)}>
+            <span key={j} style={leafStyle(leaf, colorMode)}>
               {interactiveLinks && leaf.link && safeTextLink(leaf.link) ? (
                 <a
                   href={safeTextLink(leaf.link)!}

@@ -1,3 +1,4 @@
+import { viewColor, type ColorMode } from "./appearance";
 import { memo } from "react";
 import {
   emuToPx,
@@ -15,21 +16,24 @@ export const SlidePreview = memo(
     slide,
     resolveAsset,
     step,
+    colorMode = "light",
   }: {
     document: PresentationDocument;
     slide: Slide;
     resolveAsset?: (id: string) => string;
     step?: number;
+    colorMode?: ColorMode;
   }) {
     let animated = 0;
     return (
       <div
         className="eppt-preview"
+        data-color-mode={colorMode}
         style={{
           width: emuToPx(document.size.width),
           height: emuToPx(document.size.height),
           position: "relative",
-          background: slide.background ?? "#fff",
+          background: viewColor(slide.background ?? "#fff", colorMode, "surface"),
           overflow: "hidden",
         }}
       >
@@ -56,13 +60,13 @@ export const SlidePreview = memo(
                   step === undefined || el.animation?.effect === "appear"
                     ? undefined
                     : `opacity ${el.animation?.duration ?? 0.3}s, transform ${el.animation?.duration ?? 0.3}s`,
-                color: el.type === "text" ? el.fill : undefined,
+                color: el.type === "text" ? viewColor(el.fill ?? (colorMode === "dark" ? "#202124" : undefined), colorMode, "text") : undefined,
               }}
             >
               {el.type === "shape" || el.type === "line" ? (
-                <ShapeContent element={el} />
+                <ShapeContent element={el} colorMode={colorMode} />
               ) : (
-                <ElementContent element={el} resolveAsset={resolveAsset} interactiveResource={false} interactiveLinks={step !== undefined} />
+                <ElementContent element={el} colorMode={colorMode} resolveAsset={resolveAsset} interactiveResource={false} interactiveLinks={step !== undefined} />
               )}
             </div>
           );
@@ -75,9 +79,9 @@ export const SlidePreview = memo(
     a.document.size.width === b.document.size.width &&
     a.document.size.height === b.document.size.height &&
     a.resolveAsset === b.resolveAsset &&
-    a.step === b.step,
+    a.step === b.step && a.colorMode === b.colorMode,
 );
-export function ShapeContent({ element: el }: { element: SlideElement }) {
+export function ShapeContent({ element: el, colorMode = "light" }: { element: SlideElement; colorMode?: ColorMode }) {
   if (el.type === "line")
     return (
       <svg
@@ -89,8 +93,8 @@ export function ShapeContent({ element: el }: { element: SlideElement }) {
       >
         <path
           d={linePath(el)}
-          fill={el.arrow ? el.stroke : "none"}
-          stroke={el.stroke}
+          fill={el.arrow ? viewColor(el.stroke, colorMode, "text") : "none"}
+          stroke={viewColor(el.stroke, colorMode, "text")}
           strokeWidth={el.strokeWidth}
           vectorEffect="non-scaling-stroke"
         />
@@ -98,8 +102,8 @@ export function ShapeContent({ element: el }: { element: SlideElement }) {
     );
   if (el.type !== "shape") return null;
   const common = {
-    fill: el.fill,
-    stroke: el.stroke,
+    fill: viewColor(el.fill, colorMode, "surface"),
+    stroke: viewColor(el.stroke, colorMode, "text"),
     strokeWidth: el.strokeWidth,
     vectorEffect: "non-scaling-stroke",
   };
