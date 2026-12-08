@@ -1,3 +1,4 @@
+import { type ColorMode } from "./appearance";
 import {
   forwardRef,
   useImperativeHandle,
@@ -99,6 +100,8 @@ export interface PresentationResources {
   resolveUrl(id: string): string;
 }
 export interface PresentationWorkspaceProps {
+  /** Controls the workspace and slide display. Defaults to light. */
+  colorMode?: ColorMode;
   /** Embedded by default; demo chrome is opt-in and has no business authority. */
   chrome?: "embedded" | "demo";
   onTitleChange?: (title: string) => void;
@@ -796,6 +799,7 @@ export const PresentationWorkspace = forwardRef<
       <ColorHistoryProvider colors={usedColors}>
         <div
           lang={htmlLang(props.locale)}
+          data-color-mode={props.colorMode ?? "light"}
           className={
             "eppt-workspace " +
             (props.chrome === "demo" ? "eppt-demo-chrome" : "eppt-embedded")
@@ -1580,6 +1584,7 @@ export const PresentationWorkspace = forwardRef<
           ) : null}
           <div className="eppt-body">
             <SlideRail
+              colorMode={props.colorMode}
               value={value}
               active={slideId}
               disabled={disabled}
@@ -1690,6 +1695,7 @@ export const PresentationWorkspace = forwardRef<
                       }}
                     >
                       <PresentationEditor
+                        colorMode={props.colorMode}
                         ref={editorHandle}
                         document={props.document}
                         controller={controller}
@@ -2513,6 +2519,7 @@ export const PresentationWorkspace = forwardRef<
                     slide={slide}
                     resolveAsset={props.resources?.resolveUrl}
                     step={step}
+                    colorMode={props.colorMode}
                   />
                 </div>
               </div>

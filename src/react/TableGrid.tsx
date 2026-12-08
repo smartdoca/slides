@@ -1,3 +1,4 @@
+import { viewColor, type ColorMode } from "./appearance";
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import type { TableElement } from "../model/types";
 import { mergeAt, tableCellStyle, tableMetrics } from "../model/table";
@@ -5,11 +6,12 @@ export function tableCellCss(
   element: TableElement,
   r: number,
   c: number,
+  colorMode: ColorMode = "light",
 ): CSSProperties {
   const style = tableCellStyle(element, r, c);
   return {
-    background: style.backgroundColor,
-    color: style.color,
+    background: viewColor(style.backgroundColor, colorMode, "surface"),
+    color: viewColor(style.color, colorMode, "text"),
     fontFamily: style.fontFamily,
     fontSize: (style.fontSize * 96) / 72,
     fontWeight: style.bold ? 700 : 400,
@@ -24,12 +26,14 @@ export function TableGrid({
   renderCell,
   cellProps,
   gridLabel,
+  colorMode = "light",
   metrics = tableMetrics(element),
 }: {
   element: TableElement;
   renderCell?(value: string, r: number, c: number): ReactNode;
   cellProps?(r: number, c: number): HTMLAttributes<HTMLTableCellElement>;
   gridLabel?: string;
+  colorMode?: ColorMode;
   metrics?: { columns: number[]; rows: number[] };
 }) {
   const width = metrics.columns.reduce((a, b) => a + b, 0),
@@ -74,10 +78,10 @@ export function TableGrid({
                   aria-rowindex={gridLabel ? r + 1 : undefined}
                   aria-colindex={gridLabel ? c + 1 : undefined}
                   style={{
-                    border: "1px solid #cdd5e4",
+                    border: colorMode === "dark" ? "1px solid #3b4048" : "1px solid #cdd5e4",
                     position: "relative",
                     padding: 0,
-                    ...tableCellCss(element, r, c),
+                    ...tableCellCss(element, r, c, colorMode),
                   }}
                   {...cellProps?.(r, c)}
                 >

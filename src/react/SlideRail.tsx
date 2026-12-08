@@ -1,3 +1,4 @@
+import { type ColorMode } from "./appearance";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   noticeFromError,
@@ -31,6 +32,7 @@ export function SlideRail({
   resolveAsset,
   collapsed,
   toolbarContainer,
+  colorMode,
   onReveal,
 }: {
   value: PresentationDocument;
@@ -41,6 +43,7 @@ export function SlideRail({
   resolveAsset?: (id: string) => string;
   collapsed: boolean;
   toolbarContainer?: HTMLElement | null;
+  colorMode?: ColorMode;
   onReveal?: () => void;
 }) {
   const pane = useRef<HTMLElement>(null);
@@ -650,6 +653,7 @@ export function SlideRail({
                         active === id ||
                         typeof IntersectionObserver === "undefined") && (
                         <SlidePreview
+                          colorMode={colorMode}
                           document={value}
                           slide={value.slides[id]}
                           resolveAsset={resolveAsset}

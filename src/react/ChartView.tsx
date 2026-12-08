@@ -1,14 +1,16 @@
+import { type ColorMode } from "./appearance";
 import { useEffect, useState } from "react";
 import { useT } from "../i18n";
 import type { ChartElement } from "../model/types";
 import { chartSvg } from "./chart-renderer";
 import { chartSeries } from "../model/chart";
 
-export function ChartView({ element }: { element: ChartElement }) {
+export function ChartView({ element, colorMode = "light" }: { element: ChartElement; colorMode?: ColorMode }) {
   const [url, setUrl] = useState("");
   const [error, setError] = useState(false);
   const t = useT();
   const key = JSON.stringify([
+    colorMode,
     element.chartType,
     element.labels,
     element.values,
@@ -25,7 +27,7 @@ export function ChartView({ element }: { element: ChartElement }) {
   useEffect(() => {
     let live = true;
     setError(false);
-    chartSvg(element).then(
+    chartSvg(element, colorMode).then(
       (next) => {
         if (live) setUrl(next);
       },

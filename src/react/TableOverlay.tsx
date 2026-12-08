@@ -1,3 +1,4 @@
+import { type ColorMode } from "./appearance";
 import {
   Fragment,
   useEffect,
@@ -64,6 +65,7 @@ export function TableOverlay({
   slideId,
   onDone,
   viewScale = 1,
+  colorMode,
   actions,
 }: {
   element: TableElement;
@@ -71,6 +73,7 @@ export function TableOverlay({
   slideId: string;
   onDone(): void;
   viewScale?: number;
+  colorMode?: ColorMode;
   actions?: ReactNode;
 }) {
   const t = useT(),
@@ -1021,6 +1024,7 @@ export function TableOverlay({
         ▦
       </button>
       <TableGrid
+        colorMode={colorMode}
         element={element}
         metrics={metrics}
         gridLabel={t("table.grid")}

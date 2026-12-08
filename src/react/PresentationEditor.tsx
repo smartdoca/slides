@@ -1,3 +1,4 @@
+import { viewColor, type ColorMode } from "./appearance";
 import { foreignObjectHtml } from "./xhtml";
 import { TableGrid } from "./TableGrid";
 import {
@@ -77,6 +78,8 @@ export interface PresentationEditorHandle {
   finishTextEdit(): void;
 }
 export interface PresentationEditorProps {
+  /** Controls the slide display and controls. Defaults to light. */
+  colorMode?: ColorMode;
   /** Host actions share the selected table's toolbar rather than overlap it. */
   tableActions?: ReactNode;
   document: Y.Doc;
@@ -120,26 +123,26 @@ export const PresentationEditor = forwardRef<
         : inherited,
     [props.locale, props.messages, inherited],
   );
-  const { document } = props;
+  const { document, colorMode = "light" } = props;
   const value = usePresentation(document);
   const slideId = props.slideId ?? value.slideOrder[0];
   const slide = value.slides[slideId];
   const host = useRef<HTMLDivElement>(null);
   const app = useRef<App | null>(null);
   const nodes = useRef(new Map<string, UI>());
-  const renderedContent = useRef(new WeakMap<UI, SlideElement>());
+  const renderedContent = useRef(new WeakMap<UI, { element: SlideElement; colorMode: ColorMode }>());
   const paintText = useRef(
-    createTextPainter((element, width, height) =>
+    createTextPainter((element, width, height, mode) =>
       renderToStaticMarkup(
         <div
           style={{
             width,
             height,
             overflow: "hidden",
-            color: element.fill ?? "#202124",
+            color: viewColor(element.fill ?? "#202124", mode, "text"),
           }}
         >
-          <ElementContent element={element} />
+          <ElementContent element={element} colorMode={mode} />
         </div>,
       ),
     ),
@@ -343,7 +346,7 @@ export const PresentationEditor = forwardRef<
         for (const node of instance.editor.list) {
           const element = state.value.slides[state.slideId]?.elements[node.id!];
           if (element?.type === "text" && !element.locked)
-            paintText.current(node, element);
+            paintText.current(node, element, current.current.props.colorMode ?? "light");
         }
       });
     });
@@ -547,11 +550,11 @@ export const PresentationEditor = forwardRef<
             ? {
                 fill:
                   element.type === "shape"
-                    ? element.fill
+                    ? viewColor(element.fill, colorMode, "surface")
                     : element.arrow
-                      ? element.stroke
+                      ? viewColor(element.stroke, colorMode, "text")
                       : undefined,
-                stroke: element.stroke,
+                stroke: viewColor(element.stroke, colorMode, "text"),
                 strokeWidth: element.strokeWidth,
               }
             : {}),
@@ -572,7 +575,7 @@ export const PresentationEditor = forwardRef<
         }
         if (node instanceof LeaferImage && element.type === "chart") {
           const chartNode = node;
-          const task = chartSvg(element).then((url) => {
+          const task = chartSvg(element, colorMode).then((url) => {
             if (
               pendingCharts.current.get(id) === task &&
               nodes.current.get(id) === chartNode
@@ -588,7 +591,7 @@ export const PresentationEditor = forwardRef<
         }
         if (element.type === "text") {
           node.opacity = editing === id ? 0 : (element.opacity ?? 1);
-          paintText.current(node, element);
+          paintText.current(node, element, current.current.props.colorMode ?? "light");
         }
         if (
           node instanceof LeaferImage &&
@@ -603,7 +606,8 @@ export const PresentationEditor = forwardRef<
               !element.locked)
               ? 0
               : (element.opacity ?? 1);
-          if (renderedContent.current.get(node) !== element) {
+          const previousPaint = renderedContent.current.get(node);
+          if (previousPaint?.element !== element || previousPaint.colorMode !== colorMode) {
             const width = emuToPx(t.width),
               height = emuToPx(t.height);
             const markup = renderToStaticMarkup(
@@ -615,7 +619,7 @@ export const PresentationEditor = forwardRef<
                   color: "#24314b",
                 }}
               >
-                <ElementContent element={element} />
+                <ElementContent element={element} colorMode={colorMode} />
               </div>,
             );
             const url =
@@ -626,7 +630,7 @@ export const PresentationEditor = forwardRef<
                     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml">${foreignObjectHtml(markup)}</div></foreignObject></svg>`,
                   );
             if (node.url !== url) node.url = url ?? "";
-            renderedContent.current.set(node, element);
+            renderedContent.current.set(node, { element, colorMode });
           }
         }
         if (element.type === "line") (node as Path).path = linePath(element);
@@ -658,6 +662,7 @@ export const PresentationEditor = forwardRef<
     value.size,
     slideId,
     props.mode,
+    colorMode,
     props.selectedIds,
     props.resolveAsset,
     forcedReadonly,
@@ -679,6 +684,7 @@ export const PresentationEditor = forwardRef<
     <I18nProvider value={t}>
       <div
         className="eppt-slide"
+        data-color-mode={colorMode}
         onPointerDownCapture={(event) => {
           selectionBeforePointer.current = {
             slideId,
@@ -733,7 +739,7 @@ export const PresentationEditor = forwardRef<
           position: "relative",
           width: emuToPx(value.size.width),
           height: emuToPx(value.size.height),
-          background: slide?.background ?? "#fff",
+          background: viewColor(slide?.background ?? "#fff", colorMode, "surface"),
           isolation: "isolate",
           overflow: "clip",
         }}
@@ -769,8 +775,8 @@ export const PresentationEditor = forwardRef<
                     ? (el.opacity ?? 1)
                     : 0,
                 overflow: activeTable ? "visible" : "hidden",
-                color: el.type === "text" ? el.fill : undefined,
-                background: el.type === "text" ? el.background : undefined,
+                color: el.type === "text" ? viewColor(el.fill ?? (colorMode === "dark" ? "#202124" : undefined), colorMode, "text") : undefined,
+                background: el.type === "text" ? viewColor(el.background, colorMode, "surface") : undefined,
                 zIndex: activeTable ? 20 : undefined,
                 ["--eppt-ui-scale" as string]: 1 / (props.viewScale ?? 1),
               }}
@@ -816,6 +822,7 @@ export const PresentationEditor = forwardRef<
                 </>
               ) : activeTable && controller && el.type === "table" ? (
                 <TableOverlay
+                  colorMode={colorMode}
                   key={id}
                   element={el}
                   controller={controller}
@@ -828,6 +835,7 @@ export const PresentationEditor = forwardRef<
                 editing === id &&
                 textOf(document, slideId, id) ? (
                 <SlateTextOverlay
+                  colorMode={colorMode}
                   verticalAlign={el.verticalAlign}
                   padding={el.padding}
                   paddingInsets={el.paddingInsets}
@@ -840,6 +848,7 @@ export const PresentationEditor = forwardRef<
               ) : (
                 <ElementContent
                   element={el}
+                  colorMode={colorMode}
                   resolveAsset={props.resolveAsset}
                 />
               )}
@@ -939,11 +948,13 @@ export function ElementContent({
   resolveAsset,
   interactiveResource = true,
   interactiveLinks = false,
+  colorMode = "light",
 }: {
   element: SlideElement;
   resolveAsset?: (id: string) => string;
   interactiveResource?: boolean;
   interactiveLinks?: boolean;
+  colorMode?: ColorMode;
 }) {
   if (el.type === "text")
     return (
@@ -954,7 +965,7 @@ export function ElementContent({
           height: "100%",
           padding: textPadding(el),
           boxSizing: "border-box",
-          background: el.background,
+          background: viewColor(el.background, colorMode, "surface"),
           justifyContent:
             el.verticalAlign === "middle"
               ? "center"
@@ -966,6 +977,7 @@ export function ElementContent({
         <div style={{ flexShrink: 0 }}>
           <RichTextView
             paragraphs={el.paragraphs}
+            colorMode={colorMode}
             interactiveLinks={interactiveLinks}
           />
         </div>
@@ -980,7 +992,7 @@ export function ElementContent({
       />
     );
   }
-  if (el.type === "table") return <TableGrid element={el} />;
-  if (el.type === "chart") return <ChartView element={el} />;
+  if (el.type === "table") return <TableGrid element={el} colorMode={colorMode} />;
+  if (el.type === "chart") return <ChartView element={el} colorMode={colorMode} />;
   return null;
 }

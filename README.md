@@ -78,3 +78,5 @@ Tables support rectangular/row/column selection, merge/split, matrix paste, Tab 
 ## Image preview
 
 Click an image once to select it, then click it again or use its preview button to enlarge it. Readonly images preview on one click. The default lightbox navigates images across all slides with buttons, arrow keys, horizontal drag/swipe or a trackpad. Supply `onImagePreview` to use a host-owned viewer with stable asset references and host authorization. See [the API and resource boundary](docs/IMAGE-PREVIEW.md) and the [0.3.0-alpha.4 release notes](docs/releases/0.3.0-alpha.4.md).
+
+Pass `colorMode="dark"` to `PresentationWorkspace` or `PresentationEditor` for dark display. The default is light.
