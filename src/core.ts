@@ -12,3 +12,7 @@ export * from "./collaboration/origins";
 
 export * from "./model/table";
 export * from "./model/image-preview";
+
+export { slideIndex } from './model/comparison'
+
+export * from './model/raw'

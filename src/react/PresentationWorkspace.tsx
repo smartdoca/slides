@@ -113,6 +113,7 @@ export interface PresentationWorkspaceProps {
   }) => void;
   presentation?: boolean;
   onPresentationChange?: (value: boolean) => void;
+  onToolbarHeightChange?: (height: number) => void;
   onSelectionChange?: (selection: EditorSelection) => void;
   renderCommentAction?: (anchor: CommentAnchor) => ReactNode;
   commentMarkers?: CommentMarker[];
@@ -241,6 +242,17 @@ export const PresentationWorkspace = forwardRef<
   const editorHandle = useRef<PresentationEditorHandle>(null);
   const imageInput = useRef<HTMLInputElement>(null);
   const workspace = useRef<HTMLDivElement>(null);
+  const linkAction = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    const report = props.onToolbarHeightChange;
+    const toolbar = workspace.current?.querySelector<HTMLElement>(".eppt-toolbar");
+    if (!toolbar || !report) return;
+    const measure = () => report(toolbar.offsetHeight);
+    const observer = new ResizeObserver(measure);
+    observer.observe(toolbar);
+    measure();
+    return () => observer.disconnect();
+  }, [props.onToolbarHeightChange, presenting]);
   const presentationRoot = useRef<HTMLDivElement>(null);
   const aborts = useRef(new Set<AbortController>());
   const clipboard = useRef<SlideElement[]>([]);
@@ -623,6 +635,7 @@ export const PresentationWorkspace = forwardRef<
   };
   const formatTools = (
     <StyleToolbar
+      linkAction={linkAction}
       elements={selectedElements}
       marks={{ ...styleMarks, link: marks?.link }}
       paragraph={styleParagraph}
@@ -807,6 +820,23 @@ export const PresentationWorkspace = forwardRef<
           ref={workspace}
           onKeyDownCapture={(e) => {
             const target = e.target as HTMLElement;
+            if (!disabled && !e.defaultPrevented && !e.nativeEvent.isComposing && e.keyCode !== 229 &&
+                e.ctrlKey !== e.metaKey && !e.altKey && !e.shiftKey &&
+                !target.closest('input,textarea,select,[role="dialog"],[role="search"]')) {
+              const key = e.key.toLowerCase();
+              const text = target.closest('[contenteditable="true"]');
+              const action = key === "k" ? linkAction.current :
+                text ? null : key === "m" ? () => {
+                  setRailCollapsed(false);
+                  switchSlide(controller.addSlide(slideId));
+                } : key === "y" && target.closest(".eppt-slides") ? () => controller.redo() : null;
+              if (action) {
+                e.preventDefault();
+                e.stopPropagation();
+                if (!e.repeat) action();
+                return;
+              }
+            }
             if (e.key === "Escape" && painter) {
               e.preventDefault();
               e.stopPropagation();

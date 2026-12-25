@@ -18,6 +18,7 @@ import {
 } from "./FormatControls";
 
 export interface StyleToolbarProps {
+  linkAction?: React.RefObject<(() => void) | null>;
   elements: SlideElement[];
   marks: CharacterStyle & { link?: string };
   paragraph: ParagraphStyle;
@@ -249,6 +250,7 @@ export function StyleToolbar(props: StyleToolbarProps) {
             marks.bold ?? "mixed",
           )}
           <FormatPopover
+            openAction={props.linkAction}
             label={t("format.link")}
             role="dialog"
             width={272}
