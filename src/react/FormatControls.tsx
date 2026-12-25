@@ -148,6 +148,7 @@ export function FormatIcon({ name }: { name: string }) {
 }
 
 export function FormatPopover({
+  openAction,
   label,
   trigger,
   children,
@@ -156,6 +157,7 @@ export function FormatPopover({
   width = 192,
   role = "menu",
 }: {
+  openAction?: React.RefObject<(() => void) | null>;
   label: string;
   trigger: ReactNode;
   children(close: () => void): ReactNode;
@@ -170,6 +172,14 @@ export function FormatPopover({
     button = useRef<HTMLButtonElement>(null),
     popup = useRef<HTMLDivElement>(null);
   const byKeyboard = useRef(false);
+  useLayoutEffect(() => {
+    if (!openAction || disabled) return;
+    openAction.current = () => {
+      byKeyboard.current = true;
+      setOpen(true);
+    };
+    return () => { openAction.current = null; };
+  }, [openAction, disabled]);
   useLayoutEffect(() => {
     if (!open) return;
     const place = () => {
